@@ -214,6 +214,15 @@ p {
 	background-color: #4A80C7;
 	color: #fff;
 }
+/* A link button with no href yet (paper, code or slides not released): faded and inactive */
+.story-link:not([href]) {
+	opacity: .45;
+	cursor: default;
+}
+.story-link:not([href]):hover {
+	background-color: transparent;
+	color: #4A80C7;
+}
 
 /* Collapsible publication entries */
 .story-publication {

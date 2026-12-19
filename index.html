@@ -38,12 +38,16 @@
                 <h1 class="section-title">News</h1>
                 <ul class="news-list">
                     <li class="news-item">
+                        <span class="news-date">Dec 16, 2026</span>
+                        <span class="news-text">Our paper <a href="#jepath">JEPath</a> was accepted at <a href="https://iclr.cc/Conferences/2027">ICLR 2027</a> and will be presented in San Francisco 🇺🇸 in April 2027.</span>
+                    </li>
+                    <li class="news-item">
                         <span class="news-date">Sep 15–18, 2026</span>
-                        <span class="news-text">Attended the <a href="https://pages.cvc.uab.es/ssadriving/">ELLIS Summer School on Autonomous Driving</a> (SSAD 2026) in Barcelona, where I presented a poster on <a href="#">JEPath</a>.</span> <!-- TODO: replace "#" with the JEPath link -->
+                        <span class="news-text">Attended the <a href="https://pages.cvc.uab.es/ssadriving/">ELLIS Summer School on Autonomous Driving</a> (SSAD 2026) in Barcelona 🇪🇸, where I presented a poster on <a href="#jepath">JEPath</a>.</span>
                     </li>
                     <li class="news-item">
                         <span class="news-date">Apr 20, 2026</span>
-                        <span class="news-text">Started my PhD on RL and World Models, between <a href="https://www.sorbonne-universite.fr/">Sorbonne Université</a> (<a href="https://www.isir.upmc.fr/">ISIR/MLIA</a>) and <a href="https://valeoai.github.io/">Valeo.ai</a>.</span>
+                        <span class="news-text">Started my PhD on RL and World Models, between <a href="https://www.sorbonne-universite.fr/">Sorbonne Université</a> (<a href="https://www.isir.upmc.fr/">ISIR/MLIA</a>) and <a href="https://valeoai.github.io/">Valeo.ai</a> 🇫🇷.</span>
                     </li>
                 </ul>
             </section>
@@ -65,6 +69,33 @@
             <section class="section" id="publications">
 
                 <h1 class="section-title">Research</h1>
+
+                <details class="story-publication" id="jepath">
+                    <summary class="story-summary">
+                        <span class="story-img" style="background-image:url(./static/valeoai.png)"></span>
+                        <div class="story-summary-text">
+                            <span class="story-title">JEPath: A world model for first-person navigation</span>
+                            <span class="story-date">2026</span>
+                        </div>
+                    </summary>
+                    <div class="story-body">
+                        <div class="story-authors"><b>Lounès Meddahi</b>, Elias Ramzi, Yuan Yin, Nicolas Thome, and Olivier Sigaud.</div>
+                        <div class="story-venue">International Conference on Learning Representations (ICLR), 2027.</div>
+                        <div class="story-links">
+                            <!-- Coming soon: add href="..." to a link to activate it (without an href it is shown faded) -->
+                            <a target="_blank" rel="noopener" class="story-link">arXiv</a>
+                            <a target="_blank" rel="noopener" class="story-link">Repository</a>
+                            <a target="_blank" rel="noopener" class="story-link">Slides</a>
+                        </div>
+                        <div class="story-blurb">
+                            In the partial observability setting of first-person navigation, different places can look nearly identical, a challenge for JEPA world models that plan toward a goal image.
+                            We introduce PADoom, a ViZDoom benchmark for this setting, and JEPath, a JEPA world model that jointly predicts future visual features and ego-motion.
+                            Its planner integrates this motion along candidate paths and scores them by distance to the goal rather than visual similarity.
+                            On PADoom, JEPath outperforms recent world models and goal-conditioned policies, especially on unseen maps; it also beats world-model baselines in DMLab and ProcTHOR.
+                        </div>
+                    </div>
+                </details>
+
 
                 <details class="story-publication">
                     <summary class="story-summary">
