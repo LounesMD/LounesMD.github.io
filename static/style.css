@@ -48,6 +48,15 @@ p {
 .fa {
 	margin-left: 2px;
 }
+/* Inline SVG icons for brands missing from Font Awesome 4.7 (X, Google Scholar) */
+.icon {
+	display: inline-block;
+	width: .85em;
+	height: .85em;
+	margin-left: 2px;
+	vertical-align: -0.08em;
+	fill: currentColor;
+}
 
 /* The header on the home page */
 .index-header {
