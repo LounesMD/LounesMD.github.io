@@ -57,6 +57,15 @@ p {
 	vertical-align: -0.08em;
 	fill: currentColor;
 }
+/* Small inline SVG country flags (Windows has no flag emoji) */
+.flag {
+	display: inline-block;
+	width: 1.2em;
+	height: .8em;
+	vertical-align: -0.05em;
+	border-radius: 2px;
+	box-shadow: 0 0 0 1px #e5e2da;
+}
 
 /* The header on the home page */
 .index-header {
