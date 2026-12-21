@@ -12,7 +12,7 @@
 <meta property="og:description" content="A JEPA world model that predicts both the next visual features and its own ego-motion, for first-person navigation. ICLR 2027.">
 <!-- Social cards: og:url and og:image need the page's absolute URL. Once the page is online, uncomment and fill in:
 <meta property="og:url" content="https://lounesmd.github.io/JEPath/">
-<meta property="og:image" content="https://lounesmd.github.io/JEPath/static/img/teaser_poster.jpg">
+<meta property="og:image" content="https://lounesmd.github.io/JEPath/static/img/methods_poster.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
@@ -412,17 +412,18 @@ footer p{margin:0}
 </header>
 
 <main>
-<!-- ===== teaser: explainer video (teaser/teaser.html); its 1:27 part is the REAL MAP008 run (facts.json teaser) ===== -->
+<!-- ===== hero clip (his call 2026-12-21, replacing the 2:18 explainer teaser): a model-free policy and three world models
+     side by side, what goes in and what comes out. Source teaser/archs.html, rendered by teaser/render_clip.py
+     (PAGE=archs.html). The explainer (teaser/teaser.html, static/video/teaser.*, its chapter bar from facts.json teaser)
+     is off the page; the chapter-bar script below stays inert without #teaser. ===== -->
 <figure class="teaser-fig">
-  <div class="teaser vid" id="teaser">
-    <video autoplay muted loop playsinline controls preload="auto" poster="static/img/teaser_poster.jpg" width="1920" height="1080" aria-label="An animated overview of the paper: a planner and a world model in a loop; the two conditions for successful planning; the three first-person cases that break them; how JEPath is trained and how it plans; a real recorded run; and three bar charts of its success rate, its robustness to pose noise and its planning time.">
-      <source src="static/video/teaser.webm" type="video/webm">
-      <source src="static/video/teaser.mp4" type="video/mp4">
+  <div class="teaser vid" id="methods">
+    <video autoplay muted loop playsinline controls preload="auto" poster="static/img/methods_poster.jpg" width="1920" height="1080" aria-label="Four approaches side by side, drawn as diagrams. Model-free policies: the current image goes through a trained CNN, its feature is joined with the goal (distance and bearing), and an MLP scores the 19 actions; the best one is the action taken, with no world model. DINO-WM prop: images, the absolute pose (x, y, theta) and the action go in; the pose is embedded and joined to every image token, and a causal ViT predicts the next latents of both the image and the pose. NWM: images and the action go in through a frozen SD-VAE, and a diffusion transformer generates the next frame by denoising it over 25 steps. JEPath: only images and the action go in, through a frozen DINOv2, and a causal ViT predicts the next latents and the ego-motion.">
+      <source src="static/video/methods.webm" type="video/webm">
+      <source src="static/video/methods.mp4" type="video/mp4">
     </video>
-    <button class="vbtn" type="button" data-name="the teaser video" aria-label="Pause the teaser video" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="vbtn" type="button" data-name="the methods clip" aria-label="Pause the methods clip" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></button>
   </div>
-  <div class="chapters" id="teaser-chapters" role="group" aria-label="Parts of the video"><button class="chap" type="button" data-t="0.0" data-end="23.6" style="flex-grow:23.6" aria-label="Jump to Planning with a world model (0:00)"><span class="trk"><span class="fill"></span></span><span class="lab">Planning with a world model</span></button><button class="chap" type="button" data-t="23.6" data-end="40.1" style="flex-grow:16.5" aria-label="Jump to Two conditions (0:23)"><span class="trk"><span class="fill"></span></span><span class="lab">Two conditions</span></button><button class="chap" type="button" data-t="40.1" data-end="71.1" style="flex-grow:31.0" aria-label="Jump to Failure cases (0:40)"><span class="trk"><span class="fill"></span></span><span class="lab">Failure cases</span></button><button class="chap" type="button" data-t="71.1" data-end="85.6" style="flex-grow:14.5" aria-label="Jump to Training (1:11)"><span class="trk"><span class="fill"></span></span><span class="lab">Training</span></button><button class="chap" type="button" data-t="85.6" data-end="102.1" style="flex-grow:16.5" aria-label="Jump to Planning (1:25)"><span class="trk"><span class="fill"></span></span><span class="lab">Planning</span></button><button class="chap" type="button" data-t="102.1" data-end="114.1" style="flex-grow:12.0" aria-label="Jump to Environments (1:42)"><span class="trk"><span class="fill"></span></span><span class="lab">Environments</span></button><button class="chap" type="button" data-t="114.1" data-end="138.6" style="flex-grow:24.5" aria-label="Jump to Results (1:54)"><span class="trk"><span class="fill"></span></span><span class="lab">Results</span></button></div>
-  <p class="chapnow" id="chapnow" aria-hidden="true"></p>
 </figure>
 
 <!-- ===== TL;DR (facts.json tldr sentence 1; then the abstract's PADoom claim, the paper's scope, with "on seen and
