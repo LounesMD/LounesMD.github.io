@@ -57,6 +57,8 @@ h1{margin:0;font-weight:600}
 .venue .star{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif;font-weight:400}
 .authors{margin:8px 0 0;font-size:19px;line-height:1.45;text-wrap:balance}
 .au{white-space:nowrap}
+.au a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(74,58,167,.35)}
+.au a:hover,.au a:focus-visible{color:var(--violet);text-decoration-color:currentColor}
 .authors sup,.affil sup{font-size:13px;line-height:0;margin-left:1px}
 .affil{margin:3px 0 0;font-size:15px;line-height:1.5;color:var(--ink2);text-wrap:balance}
 .affil span{display:inline-block;margin:0 8px;white-space:nowrap}
@@ -395,7 +397,7 @@ footer p{margin:0}
 <header class="hero">
   <h1><span class="wordmark">JEPath<span class="colon">:</span><svg class="trail" viewBox="0 0 220 14" aria-hidden="true" focusable="false"><defs><linearGradient id="trail-grad" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="216" y2="0"><stop offset="0" stop-color="#2a1f6e"/><stop offset=".5" stop-color="#6f5ee6"/><stop offset="1" stop-color="#a99fe8"/></linearGradient></defs><path d="M4 10C60 2 150 2 216 9"/></svg></span> <span class="subtitle">a world model for <span class="nw">first-person</span> navigation</span></h1>
   <p class="venue"><span class="star" aria-hidden="true">⭐</span> ICLR 2027 <span class="star" aria-hidden="true">⭐</span></p>
-  <p class="authors"><span class="au">Lounès Meddahi<sup>1,2</sup></span>, <span class="au">Elias Ramzi<sup>2</sup></span>, <span class="au">Yuan Yin<sup>2</sup></span>, <span class="au">Olivier Sigaud<sup>1</sup></span>, <span class="au">Nicolas Thome<sup>4,3,1</sup></span></p>
+  <p class="authors"><span class="au"><a href="https://lounesmd.github.io/" target="_blank" rel="noopener">Lounès Meddahi<span class="vh"> (opens in a new tab)</span></a><sup>1,2</sup></span>, <span class="au"><a href="https://elias-ramzi.github.io/" target="_blank" rel="noopener">Elias Ramzi<span class="vh"> (opens in a new tab)</span></a><sup>2</sup></span>, <span class="au"><a href="https://yuan-yin.github.io/" target="_blank" rel="noopener">Yuan Yin<span class="vh"> (opens in a new tab)</span></a><sup>2</sup></span>, <span class="au"><a href="https://scholar.google.com/citations?user=elLfDv0AAAAJ" target="_blank" rel="noopener">Olivier Sigaud<span class="vh"> (opens in a new tab)</span></a><sup>1</sup></span>, <span class="au"><a href="https://thome.isir.upmc.fr/" target="_blank" rel="noopener">Nicolas Thome<span class="vh"> (opens in a new tab)</span></a><sup>4,3,1</sup></span></p>
   <p class="affil"><span><sup>1</sup>Sorbonne Université, CNRS, ISIR, Paris, France</span> <span><sup>2</sup>valeo.ai, Paris, France</span> <span><sup>3</sup>Institut universitaire de France</span> <span><sup>4</sup>ILLS, CNRS, Montreal, Canada</span></p>
   <div class="logos">
     <img class="logo-su" src="static/img/logo_sorbonne.png" width="395" height="160" alt="Sorbonne Université">
@@ -418,7 +420,7 @@ footer p{margin:0}
      is off the page; the chapter-bar script below stays inert without #teaser. ===== -->
 <figure class="teaser-fig">
   <div class="teaser vid" id="methods">
-    <video autoplay muted loop playsinline controls preload="auto" poster="static/img/methods_poster.jpg" width="1920" height="1080" aria-label="Four approaches side by side, drawn as diagrams. Model-free policies: the current image goes through a trained CNN, its feature is joined with the goal (distance and bearing), and an MLP scores the 19 actions; the best one is the action taken, with no world model. DINO-WM prop: images, the absolute pose (x, y, theta) and the action go in; the pose is embedded and joined to every image token, and a causal ViT predicts the next latents of both the image and the pose. NWM: images and the action go in through a frozen SD-VAE, and a diffusion transformer generates the next frame by denoising it over 25 steps. JEPath: only images and the action go in, through a frozen DINOv2, and a causal ViT predicts the next latents and the ego-motion.">
+    <video autoplay muted loop playsinline controls preload="auto" poster="static/img/methods_poster.jpg" width="1920" height="1080" aria-label="Four approaches side by side, drawn as diagrams. GCIQL and GCBC, two model-free policies: the current image goes through a trained CNN, its feature is joined with the goal (distance and bearing), and an MLP scores the 19 actions; the best one is the action taken, with no world model. DINO-WM prop: images, the absolute pose (x, y, theta) and the action go in; the pose is embedded and joined to every image token, and a causal ViT predicts the next latents of both the image and the pose. NWM: images and the action go in through a frozen SD-VAE, and a diffusion transformer generates the next frame by denoising it over 25 steps. JEPath: only images and the action go in, through a frozen DINOv2, and a causal ViT predicts the next latents and the ego-motion.">
       <source src="static/video/methods.webm" type="video/webm">
       <source src="static/video/methods.mp4" type="video/mp4">
     </video>
