@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Math&amp;text=%F0%9D%92%A9%CF%83&amp;display=swap">
 <style>
 /* ===== tokens: camtrace greys + the JEPath violet (the "ours" rows and the dotted trail, nothing else) ===== */
 :root{
@@ -137,33 +138,6 @@ h2{max-width:1000px;margin:0 auto;text-align:center;text-wrap:balance;font-size:
 /* ===== results ===== */
 .lead{max-width:720px;margin:12px auto 0;text-align:center;text-wrap:balance;color:var(--ink2)}
 .tfig{width:fit-content;max-width:100%;margin:32px auto 0}
-/* robustness bars */
-.nchart{max-width:780px;margin:36px auto 0}
-.nkey{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:0 0 6px;font-size:14.5px;color:var(--ink2)}
-.nkey span{display:inline-flex;align-items:center;gap:8px}
-.nkey i{width:14px;height:14px;border-radius:4px;display:inline-block}
-.k-sr,.nbars .sr path:not(.wh){background:#4a3aa7;fill:#4a3aa7}
-.k-spl,.nbars .spl path:not(.wh){background:#a99fe8;fill:#a99fe8}
-.nwrap{position:relative}
-.nbars{display:block;width:100%;height:auto;overflow:visible}
-.nbars .gr{stroke:var(--line);stroke-width:1}
-.nbars .gr.base{stroke:var(--line2)}
-.nbars text{font-family:var(--sans);fill:var(--note)}
-.nbars .yt{font-size:13px;text-anchor:end;font-variant-numeric:tabular-nums}
-.nbars .xt{font-size:15px;font-weight:600;fill:var(--ink);text-anchor:middle}
-.nbars .xs{font-size:13px;text-anchor:middle}
-.nbars .val{font-size:14px;font-weight:600;fill:var(--ink2);text-anchor:middle;font-variant-numeric:tabular-nums}
-.nbars .wh{fill:none;stroke:var(--ink2);stroke-width:1.5}
-.nbars .hit{fill:transparent}
-.nbars .trend{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:6 4}
-.nbars .trend.sr{stroke:#2f2378}
-.nbars .trend.spl{stroke:#7d70d6}
-.nbars .bar{cursor:default;outline:none}
-.nbars .bar:hover path:not(.wh),.nbars .bar:focus-visible path:not(.wh){filter:brightness(1.12)}
-.nbars .bar:focus-visible .hit{stroke:var(--ink);stroke-width:2}
-.ntip{position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - 10px));padding:6px 10px;border-radius:8px;background:var(--ink);color:#fff;font-size:13.5px;white-space:nowrap}
-.nchart .cap{margin:10px 0 0;text-align:center;font-size:14.5px;line-height:1.55;color:var(--note);text-wrap:pretty}
-@media (max-width:560px){.nbars .xt{font-size:25px}.nbars .xs{font-size:21px}.nbars .val{font-size:24px}.nbars .yt{font-size:21px}.ntip{white-space:normal;width:max-content;max-width:min(260px,90vw)}}
 .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 /* while there is more to the right, the cut edge fades (the script sets .more, and --fade: as wide as what is hidden,
    12 to 36 px, so a sliver does not dim a whole column); not while it shows a focus ring */
@@ -228,17 +202,11 @@ h2{max-width:1000px;margin:0 auto;text-align:center;text-wrap:balance;font-size:
 
 #method .mfig{margin-top:28px}
 
-/* results: one block per environment (eyebrow, claim, real runs, the paper's numbers), split by a hairline */
-.rtabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:20px 0 0}
-.rtabs[hidden]{display:none}
-.rtabs button{padding:8px 20px;border:1px solid var(--line2);border-radius:999px;background:#fff;font:500 15.5px/1.2 var(--sans);color:var(--ink2);cursor:pointer}
-.rtabs button:hover{border-color:var(--violet);color:var(--violet)}
-.rtabs button[aria-selected=true]{background:var(--violet);border-color:var(--violet);color:#fff}
-.rtabs button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.tabbed .env{margin-top:32px;padding-top:0;border-top:0}
-.tabbed .env[hidden]{display:none}
+/* results: the four blocks stacked in the old tabs' order (Environments, Short horizon, Robustness, Long horizon), all on
+   the page, no buttons (his call 2026-12-21); each block = eyebrow, claim, then its clips, figure or table; a hairline
+   splits them (none above the first, right under the section title) */
 .env{margin-top:56px;padding-top:48px;border-top:1px solid var(--line);scroll-margin-top:24px}
-.env:first-of-type{margin-top:40px}
+.env:first-of-type{margin-top:36px;padding-top:0;border-top:0}
 .eyebrow{margin:0;text-align:center;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
 .eyebrow span{font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--note)}
 .env h3{max-width:900px;margin:10px auto 0;text-align:center;text-wrap:balance;font-size:clamp(20px,1.9vw,24px);line-height:1.25;letter-spacing:-.018em;font-weight:600}
@@ -251,36 +219,33 @@ h2{max-width:1000px;margin:0 auto;text-align:center;text-wrap:balance;font-size:
 .tfig .cap{width:0;min-width:100%;margin:14px 0 0;font-size:14.5px;line-height:1.55;color:var(--note);text-wrap:pretty}
 .env .wpair+.tfig,.env .runfig+.tfig{margin-top:40px}
 /* the two small tables (noise, ProcTHOR): a caption wider than the table, the table centred above it */
-/* robustness: the pose-noise illustration (levels = Table 4's rows, SR under each) */
+/* robustness: the pose-noise illustration, one lane per noise level (Table 4's rows), all playing at once (his call 2026-12-21) */
 .noisefig{max-width:880px;margin:30px auto 0}
-.nlevels{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
-.nlevels button{display:grid;gap:2px;min-width:112px;padding:7px 14px;border:1px solid var(--line2);border-radius:10px;background:#fff;font:500 15px/1.2 var(--sans);color:var(--ink2);cursor:pointer}
-.nlevels button small{font-size:12.5px;font-weight:500;color:var(--note)}
-.nlevels button:hover{border-color:var(--violet)}
-.nlevels button[aria-pressed=true]{background:var(--wash);border-color:var(--violet);color:var(--violet)}
-.nlevels button[aria-pressed=true] small{color:var(--violet)}
-.nlevels button:focus-visible,.npause:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.nstage{position:relative;margin-top:14px;border:1px solid var(--line);border-radius:10px;background:#fbfbfc;overflow:hidden}
-.nstage svg{display:block;width:100%;height:auto}
-.npause{position:absolute;right:10px;bottom:10px;padding:5px 12px;border:1px solid var(--line2);border-radius:999px;background:#fff;font:500 13px/1.2 var(--sans);color:var(--ink2);cursor:pointer}
-.nstep{min-height:1.6em;margin:10px 0 0;text-align:center;font-size:16px;font-weight:500;color:var(--ink)}
-.nlegend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:8px 0 0;font-size:13.5px;color:var(--note)}
+.nlanes{border:1px solid var(--line);border-radius:10px;background:#fbfbfc;overflow:hidden}
+.nlane{display:grid;grid-template-columns:136px minmax(0,1fr) 76px;grid-template-areas:"lab svg sr";align-items:center;column-gap:10px;padding:0 16px}
+.nlane+.nlane{border-top:1px solid var(--line)}
+.nlane svg{grid-area:svg;display:block;width:100%;height:auto}
+.nlab{grid-area:lab;display:grid;gap:2px;margin:0;font:600 15px/1.25 var(--sans);color:var(--ink)}
+.nlab small{font-size:12.5px;font-weight:500;color:var(--note)}
+.nsr{grid-area:sr;margin:0;text-align:right;font:500 13px/1.25 var(--sans);color:var(--note)}
+.nsr b{display:block;font-size:19px;font-weight:700;color:var(--violet)}
+.nlegend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;font-size:13.5px;color:var(--note)}
 .nlegend span{display:inline-flex;align-items:center;gap:7px}
 .nlegend i{display:inline-block;flex:none}
-.lg-true{width:11px;height:11px;border-radius:50%;background:var(--ink)}
 .lg-read{width:9px;height:9px;border-radius:50%;border:2px solid var(--violet)}
-.lg-std{width:13px;height:13px;border-radius:50%;border:1.5px dashed var(--violet)}
-.lg-plan{width:22px;height:3px;background:var(--violet)}
 .lg-exec{width:22px;height:3px;background:var(--ink)}
 .lg-goal{width:12px;height:12px;border-radius:50%;border:1.5px dashed #c0392b;background:#fbeceb}
-@media (max-width:600px){.nlevels{gap:6px}.nlevels button{min-width:0;flex:1 1 0;padding:6px 4px;font-size:13.5px}.nlevels button small{font-size:11.5px}.nstep{font-size:14.5px}}
-/* environments tab: one block per environment, four looping clips each */
-.eblock{margin-top:30px}
-.eblock h4{margin:0 0 12px;text-align:center;font-size:18px;font-weight:600;color:var(--ink)}
-.eblock h4 span{font-weight:400;color:var(--note)}
-.egrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.noisefig .cap{margin:12px 0 0;text-align:center;font-size:14.5px;line-height:1.55;color:var(--note);text-wrap:pretty}
+.math{font-family:'Noto Sans Math',var(--sans)}
+.nz{font:600 19px 'Noto Sans Math',var(--sans);fill:var(--violet);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}   /* halo: legible over a path */
+@media (max-width:600px){.nlane{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab sr" "svg svg";padding:8px 12px 0}.nlab{display:flex;align-items:baseline;gap:8px;font-size:14px}.nlab small{font-size:12px}.nsr{font-size:12.5px}.nsr b{display:inline;font-size:14px}.nz{font-size:30px;stroke-width:8px}}
+/* environments block: one column per environment, its four looping clips stacked (his call 2026-12-21: columns, not rows) */
+.ecols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.eblock h4{margin:0 0 10px;text-align:center;font-size:18px;font-weight:600;line-height:1.3;color:var(--ink)}
+.eblock h4 span{display:block;font-size:14px;font-weight:400;color:var(--note)}
+.egrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .etile{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:8px;background:#e9eaee;object-fit:cover}
-@media (max-width:700px){.egrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+@media (max-width:700px){.ecols{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}.egrid{gap:8px}}
 #env-robust .tfig,#procthor.tfig{width:min(620px,100%)}
 #env-robust .tfig .t,#procthor .t{margin:0 auto}
 
@@ -455,15 +420,15 @@ footer p{margin:0}
 <!-- ===== results, one block per environment: claim, then the real runs, then the paper's numbers ===== -->
 <section id="results" aria-labelledby="results-h">
   <h2 id="results-h">Key results</h2>
-  <div class="rtabs" role="tablist" aria-label="Results" hidden><button type="button" role="tab" id="tab-envs" aria-controls="env-envs" aria-selected="true">Environments</button><button type="button" role="tab" id="tab-padoom" aria-controls="env-padoom" aria-selected="false" tabindex="-1">Short horizon</button><button type="button" role="tab" id="tab-robust" aria-controls="env-robust" aria-selected="false" tabindex="-1">Robustness</button><button type="button" role="tab" id="tab-procthor" aria-controls="env-procthor" aria-selected="false" tabindex="-1">Long horizon</button></div>
 
   <!-- Environments: what each benchmark looks like from the inside (data-collection footage, no JEPath run; clips from the
        slide deck's env videos, the page's paired PADoom clip and the release's padoom_sample; 2026-12-20, his call) -->
-  <article class="env" id="env-envs" role="tabpanel" aria-labelledby="tab-envs">
+  <article class="env" id="env-envs" aria-labelledby="envs-h">
     <p class="eyebrow">Benchmarks <span>· seen from the inside</span></p>
     <h3 id="envs-h">Four environments</h3>
+    <div class="ecols">
     <div class="eblock" id="envs-pdoom">
-      <h4>PDoom <span>· PADoom, first person</span></h4>
+      <h4>PDoom <span>PADoom, first person</span></h4>
       <div class="egrid">
         <video class="etile" muted loop playsinline preload="none" poster="static/img/envs/pdoom_1.jpg" width="480" height="360" aria-label="PDoom: first-person walk through a PADoom map (1 of 4)"><source src="static/video/envs/pdoom_1.webm" type="video/webm"><source src="static/video/envs/pdoom_1.mp4" type="video/mp4"></video>
         <video class="etile" muted loop playsinline preload="none" poster="static/img/envs/pdoom_2.jpg" width="480" height="360" aria-label="PDoom: first-person walk through a PADoom map (2 of 4)"><source src="static/video/envs/pdoom_2.webm" type="video/webm"><source src="static/video/envs/pdoom_2.mp4" type="video/mp4"></video>
@@ -472,7 +437,7 @@ footer p{margin:0}
       </div>
     </div>
     <div class="eblock" id="envs-adoom">
-      <h4>ADoom <span>· PADoom, top-down</span></h4>
+      <h4>ADoom <span>PADoom, top-down</span></h4>
       <div class="egrid">
         <video class="etile" muted loop playsinline preload="none" poster="static/img/envs/adoom_1.jpg" width="480" height="360" aria-label="ADoom: top-down map of a PADoom episode, the agent in red (1 of 4)"><source src="static/video/envs/adoom_1.webm" type="video/webm"><source src="static/video/envs/adoom_1.mp4" type="video/mp4"></video>
         <video class="etile" muted loop playsinline preload="none" poster="static/img/envs/adoom_2.jpg" width="480" height="360" aria-label="ADoom: top-down map of a PADoom episode, the agent in red (2 of 4)"><source src="static/video/envs/adoom_2.webm" type="video/webm"><source src="static/video/envs/adoom_2.mp4" type="video/mp4"></video>
@@ -481,7 +446,7 @@ footer p{margin:0}
       </div>
     </div>
     <div class="eblock" id="envs-dmlab">
-      <h4>DMLab <span>· mazes, first person</span></h4>
+      <h4>DMLab <span>mazes, first person</span></h4>
       <div class="egrid">
         <video class="etile" muted loop playsinline preload="none" poster="static/img/envs/dmlab_1.jpg" width="480" height="360" aria-label="DMLab: first-person walk through a maze (1 of 4)"><source src="static/video/envs/dmlab_1.webm" type="video/webm"><source src="static/video/envs/dmlab_1.mp4" type="video/mp4"></video>
         <video class="etile" muted loop playsinline preload="none" poster="static/img/envs/dmlab_2.jpg" width="480" height="360" aria-label="DMLab: first-person walk through a maze (2 of 4)"><source src="static/video/envs/dmlab_2.webm" type="video/webm"><source src="static/video/envs/dmlab_2.mp4" type="video/mp4"></video>
@@ -490,7 +455,7 @@ footer p{margin:0}
       </div>
     </div>
     <div class="eblock" id="envs-procthor">
-      <h4>ProcTHOR <span>· houses, first person</span></h4>
+      <h4>ProcTHOR <span>houses, first person</span></h4>
       <div class="egrid">
         <video class="etile" muted loop playsinline preload="none" poster="static/img/envs/procthor_1.jpg" width="480" height="360" aria-label="ProcTHOR: first-person walk through a house (1 of 4)"><source src="static/video/envs/procthor_1.webm" type="video/webm"><source src="static/video/envs/procthor_1.mp4" type="video/mp4"></video>
         <video class="etile" muted loop playsinline preload="none" poster="static/img/envs/procthor_2.jpg" width="480" height="360" aria-label="ProcTHOR: first-person walk through a house (2 of 4)"><source src="static/video/envs/procthor_2.webm" type="video/webm"><source src="static/video/envs/procthor_2.mp4" type="video/mp4"></video>
@@ -498,10 +463,11 @@ footer p{margin:0}
         <video class="etile" muted loop playsinline preload="none" poster="static/img/envs/procthor_4.jpg" width="480" height="360" aria-label="ProcTHOR: first-person walk through a house (4 of 4)"><source src="static/video/envs/procthor_4.webm" type="video/webm"><source src="static/video/envs/procthor_4.mp4" type="video/mp4"></video>
       </div>
     </div>
+    </div>
   </article>
 
   <!-- PADoom: the two-run clip (make_page_videos.py pair --true-only --free-only), Table 1, Table 4 -->
-  <article class="env" id="env-padoom" role="tabpanel" aria-labelledby="tab-padoom">
+  <article class="env" id="env-padoom" aria-labelledby="planning-h">
     <p class="eyebrow">PADoom <span>· ViZDoom, first person</span></p>
     <h3 id="planning-h">JEPath is general enough to plan on seen and unseen maps</h3>
   <figure class="runfig" id="runs">
@@ -552,56 +518,22 @@ footer p{margin:0}
   </article>
 
   <!-- Robustness: Table 4 (noise on the pose) -->
-  <article class="env" id="env-robust" role="tabpanel" aria-labelledby="tab-robust">
+  <article class="env" id="env-robust" aria-labelledby="posenoise-h">
     <p class="eyebrow">PADoom <span>· noise on the pose</span></p>
     <h3 id="posenoise-h">JEPath is robust to noise on the pose</h3>
     <!-- illustration of WHERE the noise goes (paper 04_experiments: JEPath reads the true pose at each replan; Table 4 adds
-         Gaussian noise to that pose). Geometry is illustrative; the SR under each level is Table 4's. -->
+         Gaussian noise to that pose): one lane per Table 4 level, the same episode in each, all playing at once, no buttons;
+         a "+ 𝒩(0, σ²)" label marks each noisy reading; the bar chart is gone, the lanes print the SR (his calls 2026-12-21).
+         Geometry is illustrative; the SR printed on each lane is Table 4's. -->
     <figure class="noisefig" id="noisefig" data-levels="[{&quot;label&quot;: &quot;No noise&quot;, &quot;std&quot;: &quot;0&quot;, &quot;pos&quot;: 0, &quot;deg&quot;: 0, &quot;sr&quot;: &quot;73.9&quot;}, {&quot;label&quot;: &quot;Small noise&quot;, &quot;std&quot;: &quot;10 u, 5°&quot;, &quot;pos&quot;: 10, &quot;deg&quot;: 5, &quot;sr&quot;: &quot;72.0&quot;}, {&quot;label&quot;: &quot;Medium noise&quot;, &quot;std&quot;: &quot;25 u, 10°&quot;, &quot;pos&quot;: 25, &quot;deg&quot;: 10, &quot;sr&quot;: &quot;69.5&quot;}, {&quot;label&quot;: &quot;Strong noise&quot;, &quot;std&quot;: &quot;50 u, 20°&quot;, &quot;pos&quot;: 50, &quot;deg&quot;: 20, &quot;sr&quot;: &quot;59.7&quot;}]">
-      <div class="nlevels" role="group" aria-label="Noise std on the pose"></div>
-      <div class="nstage">
-        <svg viewBox="0 0 960 420" role="img" aria-label="Illustration: at each replan JEPath reads its pose with Gaussian noise added, plans from that noisy pose, and executes the plan from its true pose, so the executed path is shifted and turned by the pose error; the next replan corrects it."></svg>
-        <button type="button" class="npause" aria-label="Pause the illustration">Pause</button>
-      </div>
-      <p class="nstep" aria-hidden="true"></p>
-      <p class="nlegend"><span><i class="lg-true"></i>true pose</span><span><i class="lg-read"></i>pose JEPath reads (true + noise)</span><span><i class="lg-std"></i>noise std</span><span><i class="lg-plan"></i>plan, from the pose it reads</span><span><i class="lg-exec"></i>executed path</span><span><i class="lg-goal"></i>goal, 25-unit success radius</span></p>
-    </figure>
-
-    <!-- Table 4 as bars (his call 2026-12-20); no table (his call) -->
-    <figure class="nchart">
-      <p class="nkey"><span><i class="k-sr"></i>SR, success rate</span><span><i class="k-spl"></i>SPL, success weighted by path length</span></p>
-      <div class="nwrap">
-<svg viewBox="0 0 760 380" class="nbars" role="img" aria-labelledby="posenoise-h nbars-desc">
-<desc id="nbars-desc">No noise (std 0): SR 73.9 ± 1.2%, SPL 51.8 ± 1.1%; Small noise (10 u, 5°): SR 72.0 ± 1.1%, SPL 49.0 ± 1.4%; Medium noise (25 u, 10°): SR 69.5 ± 0.5%, SPL 44.7 ± 0.8%; Strong noise (50 u, 20°): SR 59.7 ± 3.2%, SPL 33.8 ± 2.2%</desc>
-<line class="gr base" x1="52" x2="748" y1="318.0" y2="318.0"/><text class="yt" x="44" y="322.0">0</text>
-<line class="gr" x1="52" x2="748" y1="247.0" y2="247.0"/><text class="yt" x="44" y="251.0">20</text>
-<line class="gr" x1="52" x2="748" y1="176.0" y2="176.0"/><text class="yt" x="44" y="180.0">40</text>
-<line class="gr" x1="52" x2="748" y1="105.0" y2="105.0"/><text class="yt" x="44" y="109.0">60</text>
-<line class="gr" x1="52" x2="748" y1="34.0" y2="34.0"/><text class="yt" x="44" y="38.0">80</text>
-<text class="yt yl" x="44" y="18">%</text>
-<path class="trend sr" d="M111.0,55.7 L285.0,62.4 L459.0,71.3 L633.0,106.1"/>
-<path class="trend spl" d="M167.0,134.1 L341.0,144.0 L515.0,159.3 L689.0,198.0"/>
-<g class="bar sr" tabindex="0" data-tip="SR, no noise (std 0): 73.9 ± 1.2%"><rect class="hit" x="84.0" y="34" width="54" height="284"/><path d="M84.0,318.0V59.7Q84.0,55.7 88.0,55.7H134.0Q138.0,55.7 138.0,59.7V318.0Z"/><path class="wh" d="M111.0,51.4V59.9M105.0,51.4h12M105.0,59.9h12"/><text class="val" x="111.0" y="44.4">73.9</text></g>
-<g class="bar spl" tabindex="0" data-tip="SPL, no noise (std 0): 51.8 ± 1.1%"><rect class="hit" x="140.0" y="34" width="54" height="284"/><path d="M140.0,318.0V138.1Q140.0,134.1 144.0,134.1H190.0Q194.0,134.1 194.0,138.1V318.0Z"/><path class="wh" d="M167.0,130.2V138.0M161.0,130.2h12M161.0,138.0h12"/><text class="val" x="167.0" y="123.2">51.8</text></g>
-<text class="xt" x="139.0" y="342">No noise</text><text class="xs" x="139.0" y="362">std 0</text>
-<g class="bar sr" tabindex="0" data-tip="SR, small noise (10 u, 5°): 72.0 ± 1.1%"><rect class="hit" x="258.0" y="34" width="54" height="284"/><path d="M258.0,318.0V66.4Q258.0,62.4 262.0,62.4H308.0Q312.0,62.4 312.0,66.4V318.0Z"/><path class="wh" d="M285.0,58.5V66.3M279.0,58.5h12M279.0,66.3h12"/><text class="val" x="285.0" y="51.5">72.0</text></g>
-<g class="bar spl" tabindex="0" data-tip="SPL, small noise (10 u, 5°): 49.0 ± 1.4%"><rect class="hit" x="314.0" y="34" width="54" height="284"/><path d="M314.0,318.0V148.0Q314.0,144.0 318.0,144.0H364.0Q368.0,144.0 368.0,148.0V318.0Z"/><path class="wh" d="M341.0,139.1V149.0M335.0,139.1h12M335.0,149.0h12"/><text class="val" x="341.0" y="132.1">49.0</text></g>
-<text class="xt" x="313.0" y="342">Small noise</text><text class="xs" x="313.0" y="362">10 u, 5°</text>
-<g class="bar sr" tabindex="0" data-tip="SR, medium noise (25 u, 10°): 69.5 ± 0.5%"><rect class="hit" x="432.0" y="34" width="54" height="284"/><path d="M432.0,318.0V75.3Q432.0,71.3 436.0,71.3H482.0Q486.0,71.3 486.0,75.3V318.0Z"/><path class="wh" d="M459.0,69.5V73.0M453.0,69.5h12M453.0,73.0h12"/><text class="val" x="459.0" y="62.5">69.5</text></g>
-<g class="bar spl" tabindex="0" data-tip="SPL, medium noise (25 u, 10°): 44.7 ± 0.8%"><rect class="hit" x="488.0" y="34" width="54" height="284"/><path d="M488.0,318.0V163.3Q488.0,159.3 492.0,159.3H538.0Q542.0,159.3 542.0,163.3V318.0Z"/><path class="wh" d="M515.0,156.5V162.2M509.0,156.5h12M509.0,162.2h12"/><text class="val" x="515.0" y="149.5">44.7</text></g>
-<text class="xt" x="487.0" y="342">Medium noise</text><text class="xs" x="487.0" y="362">25 u, 10°</text>
-<g class="bar sr" tabindex="0" data-tip="SR, strong noise (50 u, 20°): 59.7 ± 3.2%"><rect class="hit" x="606.0" y="34" width="54" height="284"/><path d="M606.0,318.0V110.1Q606.0,106.1 610.0,106.1H656.0Q660.0,106.1 660.0,110.1V318.0Z"/><path class="wh" d="M633.0,94.7V117.4M627.0,94.7h12M627.0,117.4h12"/><text class="val" x="633.0" y="87.7">59.7</text></g>
-<g class="bar spl" tabindex="0" data-tip="SPL, strong noise (50 u, 20°): 33.8 ± 2.2%"><rect class="hit" x="662.0" y="34" width="54" height="284"/><path d="M662.0,318.0V202.0Q662.0,198.0 666.0,198.0H712.0Q716.0,198.0 716.0,202.0V318.0Z"/><path class="wh" d="M689.0,190.2V205.8M683.0,190.2h12M683.0,205.8h12"/><text class="val" x="689.0" y="183.2">33.8</text></g>
-<text class="xt" x="661.0" y="342">Strong noise</text><text class="xs" x="661.0" y="362">50 u, 20°</text>
-</svg>
-        <div class="ntip" role="status" aria-live="polite" hidden></div>
-      </div>
-      <p class="cap" id="posenoise-cap">JEPath on the Hard seen pairs: SR and SPL (%), mean ± std over 3 seeds, with Gaussian noise on the pose read at each replan (std on position and heading). Whiskers: ± std.</p>
+      <div class="nlanes" role="img" aria-label="Illustration: the same episode at four levels of noise. At each replan, Gaussian noise is added to the pose JEPath reads; the executed path drifts more as the noise grows, and each replan corrects it."></div>
+      <p class="nlegend"><span><i class="lg-read"></i>pose JEPath reads at each replan: true pose + <span class="math">𝒩(0, σ²)</span></span><span><i class="lg-exec"></i>executed path</span><span><i class="lg-goal"></i>goal, 25-unit success radius</span></p>
+      <p class="cap" id="posenoise-cap">JEPath on the Hard seen pairs: SR (%), mean over 3 seeds, with Gaussian noise on the pose read at each replan (<span class="math">σ</span>: std on position and heading).</p>
     </figure>
   </article>
 
   <!-- ProcTHOR: the real-run pair, then Table 5 -->
-  <article class="env" id="env-procthor" role="tabpanel" aria-labelledby="tab-procthor">
+  <article class="env" id="env-procthor" aria-labelledby="procthor-h">
     <p class="eyebrow">ProcTHOR <span>· photorealistic houses</span></p>
     <h3 id="procthor-h"><span class="nw">Long-horizon</span> navigation in ProcTHOR houses</h3>
   <figure class="runfig wpair" id="w-procthor-pair">
@@ -750,7 +682,7 @@ python scripts/benchmark_files.py unpack</pre>
     }
   }
 
-  /* environments tab: each clip plays only while on screen (a hidden tab is never on screen); still with reduced motion */
+  /* environments block: each clip plays only while on screen; still with reduced motion */
   {
     const tiles = document.querySelectorAll('video.etile');
     if (!reduce && hasIO) {
@@ -796,23 +728,26 @@ python scripts/benchmark_files.py unpack</pre>
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncWraps);
   syncWraps();
 
-  /* pose-noise illustration: at each replan JEPath reads its pose + Gaussian noise, plans from it, executes from the true pose */
+  /* pose-noise illustration: one lane per noise level (Table 4's rows), the same episode in each, all playing at once (no
+     buttons, his call 2026-12-21). At each replan JEPath reads its pose + Gaussian noise (fixed draws, in std units; a
+     "+ 𝒩(0, σ²)" label appears beside each noisy reading, his ask 2026-12-21), plans
+     from that reading and executes from the true pose; the next replan corrects the drift. The draws end the episode 0 / 8 /
+     18 / 39 units from the goal: inside the 25-unit success radius up to medium noise, outside it at strong noise. Geometry
+     is illustrative; the SR on each lane is Table 4's. */
   {
     const fig = document.getElementById('noisefig');
     if (fig) {
-      const LV = JSON.parse(fig.dataset.levels);
-      const svg = fig.querySelector('svg'), NS = 'http://www.w3.org/2000/svg';
-      const stepP = fig.querySelector('.nstep'), pauseB = fig.querySelector('.npause'), box = fig.querySelector('.nlevels');
+      const LV = JSON.parse(fig.dataset.levels), box = fig.querySelector('.nlanes'), NS = 'http://www.w3.org/2000/svg';
       const RED = '#c0392b', VIO = '#4a3aa7', INK = '#0f1115';
-      const el = (tag, a, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; };
-      const START = [120, 335, -0.32], GOAL = [835, 105], R = 25, L = 300;
-      const NZ = [[0.8, -0.6, 0.9], [-0.7, 0.7, -1.0], [0.3, 0.2, 0.4]];   // fixed draws, in std units (x, y, heading)
+      const W = 720, H = 112, CY = 56, START = [34, CY, 0], GOAL = [670, CY], R = 25, L = 225;   // lane units = world units
+      const NZ = [[0, -0.7, 0.2], [-0.3, 0.8, -0.6], [-0.5, 0.2, -0.5]];   // per replan: x, y and heading noise, in std units
+      const el = (tag, a, parent) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; };
       const bez = (a, b, c, d, n = 48) => Array.from({length: n + 1}, (_, i) => { const t = i / n, u = 1 - t;
         return [u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t*t*t*d[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1]]; });
       const plan = (rd, last) => {
         const dx = GOAL[0] - rd[0], dy = GOAL[1] - rd[1], d = Math.hypot(dx, dy), s = last ? d : Math.min(L, d), ux = dx / d, uy = dy / d;
-        const tg = [rd[0] + ux * s, rd[1] + uy * s], k = 0.42 * s, eth = Math.atan2(uy, ux);
-        return {pts: bez(rd, [rd[0] + Math.cos(rd[2]) * k, rd[1] + Math.sin(rd[2]) * k], [tg[0] - ux * k * .5, tg[1] - uy * k * .5], tg), eth};
+        const tg = [rd[0] + ux * s, rd[1] + uy * s], k = 0.42 * s;
+        return {pts: bez(rd, [rd[0] + Math.cos(rd[2]) * k, rd[1] + Math.sin(rd[2]) * k], [tg[0] - ux * k * .5, tg[1] - uy * k * .5], tg), eth: Math.atan2(uy, ux)};
       };
       const episode = (lv) => {
         let p = START.slice(); const steps = [];
@@ -820,112 +755,99 @@ python scripts/benchmark_files.py unpack</pre>
           const n = NZ[i], rd = [p[0] + lv.pos * n[0], p[1] + lv.pos * n[1], p[2] + lv.deg * Math.PI / 180 * n[2]];
           const pl = plan(rd, i === 2), dth = p[2] - rd[2], c = Math.cos(dth), s = Math.sin(dth);
           const ex = pl.pts.map((q) => { const x = q[0] - rd[0], y = q[1] - rd[1]; return [p[0] + c * x - s * y, p[1] + s * x + c * y]; });
-          steps.push({tr: p.slice(), rd, plan: pl.pts, ex});
+          steps.push({tr: p.slice(), rd, ex});
           p = [...ex[ex.length - 1], pl.eth + dth];
         }
         return {steps, end: p, miss: Math.hypot(p[0] - GOAL[0], p[1] - GOAL[1])};
       };
       const dpath = (pts) => 'M' + pts.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L');
-      // static: floor, goal
-      el('rect', {x: 0, y: 0, width: 960, height: 420, fill: '#fbfbfc'});
-      el('circle', {cx: GOAL[0], cy: GOAL[1], r: R, fill: '#fbeceb', stroke: RED, 'stroke-width': 2, 'stroke-dasharray': '5 4'});
-      el('circle', {cx: GOAL[0], cy: GOAL[1], r: 4, fill: RED});
-      const gT = el('text', {x: GOAL[0], y: GOAL[1] - R - 12, 'text-anchor': 'middle', 'font-size': 17, fill: RED, 'font-family': 'Geist, system-ui, sans-serif'}); gT.textContent = 'goal';
-      const sT = el('text', {x: START[0], y: START[1] + 36, 'text-anchor': 'middle', 'font-size': 17, fill: '#6b7280', 'font-family': 'Geist, system-ui, sans-serif'}); sT.textContent = 'start';
-      const layer = el('g', {});
-      const okT = el('text', {x: GOAL[0] + 10, y: GOAL[1] - R - 40, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 600, 'font-family': 'Geist, system-ui, sans-serif'});
-      const agent = (g, col, hollow) => { const a = el('g', {}, g); el('circle', {r: hollow ? 8 : 9, fill: hollow ? '#fff' : col, stroke: col, 'stroke-width': hollow ? 2.6 : 0}, a);
-        el('line', {x1: 0, y1: 0, x2: 22, y2: 0, stroke: col, 'stroke-width': 3, 'stroke-linecap': 'round'}, a); return a; };
       const place = (a, x, y, th) => a.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(th * 180 / Math.PI).toFixed(1)})`);
-      let ep, G = [], me, lvl = 0;
-      const STEP = 3.8, HOLD = 2.6, TOTAL = 3 * STEP + HOLD;
-      const build = () => {
-        ep = episode(LV[lvl]); layer.replaceChildren(); G = [];
-        ep.steps.forEach((s) => {
-          const g = el('g', {opacity: 0}, layer);
-          const std = el('circle', {cx: s.tr[0], cy: s.tr[1], r: Math.max(LV[lvl].pos, .01), fill: 'rgba(74,58,167,.06)', stroke: VIO, 'stroke-width': 1.5, 'stroke-dasharray': '4 4'}, g);
-          const link = el('line', {x1: s.tr[0], y1: s.tr[1], x2: s.tr[0], y2: s.tr[1], stroke: VIO, 'stroke-width': 1.2, 'stroke-dasharray': '2 3'}, g);
-          const pl = el('path', {d: dpath(s.plan), fill: 'none', stroke: VIO, 'stroke-width': 3.2, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1}, g);
-          const ex = el('path', {d: dpath(s.ex), fill: 'none', stroke: INK, 'stroke-width': 3.2, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1}, layer);
-          const gh = agent(g, VIO, true);
-          G.push({g, std, link, pl, ex, gh, s});
-        });
-        me = agent(layer, INK, false);
-        okT.textContent = ep.miss <= R ? 'inside the success radius' : 'outside the success radius';
-        okT.setAttribute('fill', ep.miss <= R ? '#1f7a3a' : RED);
+      // one lane per level: its name and std on the left, the drawing, Table 4's SR on the right
+      const lanes = LV.map((lv) => {
+        const row = document.createElement('div'); row.className = 'nlane';
+        row.innerHTML = `<p class="nlab">${lv.label}<small><span class="math">σ</span> = ${lv.pos ? lv.std : '0'}</small></p><p class="nsr">SR <b>${lv.sr}%</b></p>`;
+        const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true'}, row);
+        box.appendChild(row);
+        el('circle', {cx: GOAL[0], cy: GOAL[1], r: R, fill: '#fbeceb', stroke: RED, 'stroke-width': 2, 'stroke-dasharray': '5 4'}, svg);
+        el('circle', {cx: GOAL[0], cy: GOAL[1], r: 3.5, fill: RED}, svg);
+        el('circle', {cx: START[0], cy: START[1], r: 4, fill: '#9ca3af'}, svg);
+        const ep = episode(lv), layer = el('g', {}, svg), gEx = el('g', {}, layer), gRd = el('g', {}, layer);
+        const S = ep.steps.map((s) => ({s,
+          ex: el('path', {d: dpath(s.ex), fill: 'none', stroke: INK, 'stroke-width': 3.4, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1}, gEx),
+          link: el('line', {x1: s.tr[0].toFixed(1), y1: s.tr[1].toFixed(1), stroke: VIO, 'stroke-width': 1.4, 'stroke-dasharray': '2 3'}, gRd),
+          rd: el('circle', {r: 7, fill: '#fff', stroke: VIO, 'stroke-width': 2.6}, gRd)}));
+        const nz = lv.pos ? el('text', {class: 'nz', 'dominant-baseline': 'central', opacity: 0}, layer) : null;   // the noise, named
+        if (nz) nz.textContent = '+ 𝒩(0, σ²)';
+        const me = el('g', {}, layer); el('circle', {r: 8, fill: INK}, me);   // no heading tick: it read as the path overshooting
+        return {ep, S, me, layer, nz, spots: {}};
+      });
+      const STEP = 2.6, HOLD = 2.6, TOTAL = 3 * STEP + HOLD;
+      // where "+ 𝒩(0, σ²)" goes at replan k: the spot nearest the reading (a small bias to its right) whose box stays in
+      // the lane and clear of the agent, the goal, the start, the earlier readings and every path drawn by the end of that
+      // replan (the agent then walks the last one: wider margin). Measured on the rendered label, which is larger on
+      // phones; cached per replan and size
+      const spot = (ln, k) => {
+        const w = ln.nz.getComputedTextLength(), fs = parseFloat(getComputedStyle(ln.nz).fontSize) || 19;
+        const up = fs * .62, dn = fs * .42;   // its ink about the central baseline (measured: .57 fs up, .37 down) + a margin
+        const key = `${k}:${fs}:${Math.round(w)}`;
+        if (ln.spots[key]) return ln.spots[key];
+        const s = ln.S[k].s, rx = s.rd[0], ry = s.rd[1];
+        const obs = [[s.tr[0], s.tr[1], 14], [GOAL[0], GOAL[1], R + 5], [START[0], START[1], 8], [rx, ry, 14]];
+        const seg = (a, b) => { for (let i = 0; i <= 10; i++) obs.push([a[0] + (b[0] - a[0]) * i / 10, a[1] + (b[1] - a[1]) * i / 10, 3]); };
+        ln.S.forEach((o, j) => { if (j > k) return;
+          o.s.ex.forEach((q) => obs.push([q[0], q[1], j === k ? 10 : 5])); seg(o.s.tr, o.s.rd); if (j < k) obs.push([o.s.rd[0], o.s.rd[1], 11]); });
+        let best = [rx + 12, ry, 'start'], bs = Infinity;
+        for (const [a, pen] of [['start', 0], ['middle', 4], ['end', 8]])
+          for (let dy = -64; dy <= 64; dy += 4) for (let dx = -64; dx <= 64; dx += 4) {
+            const x = rx + dx, y = ry + dy, x0 = a === 'start' ? x : a === 'end' ? x - w : x - w / 2, x1 = x0 + w, y0 = y - up, y1 = y + dn;
+            if (x0 < 2 || x1 > W - 2 || y0 < 1 || y1 > H - 1) continue;
+            if (obs.some(([cx, cy, r]) => cx + r > x0 && cx - r < x1 && cy + r > y0 && cy - r < y1)) continue;
+            const sc = Math.hypot(Math.max(x0 - rx, 0, rx - x1), Math.max(y0 - ry, 0, ry - y1)) + pen;
+            if (sc < bs) { bs = sc; best = [x, y, a]; }
+          }
+        if (w > 0) ln.spots[key] = best;   // only once the label is laid out (0 before)
+        return best;
       };
       const ease = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
       const at = (pts, f) => { const i = Math.min(pts.length - 2, Math.floor(f * (pts.length - 1))), u = f * (pts.length - 1) - i;
         return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u, Math.atan2(pts[i + 1][1] - pts[i][1], pts[i + 1][0] - pts[i][0])]; };
-      const noise = () => LV[lvl].pos > 0;
-      const render = (t) => {
-        let say = '';
-        G.forEach((o, k) => {
-          const t0 = k * STEP, lt = t - t0, s = o.s;
-          if (lt < 0) { o.g.setAttribute('opacity', 0); o.ex.setAttribute('stroke-dashoffset', 1); return; }
-          const rdF = ease(lt / .9), plF = ease((lt - 1.0) / 1.0), exF = ease((lt - 2.1) / 1.5);
-          const x = s.tr[0] + (s.rd[0] - s.tr[0]) * rdF, y = s.tr[1] + (s.rd[1] - s.tr[1]) * rdF, th = s.tr[2] + (s.rd[2] - s.tr[2]) * rdF;
-          place(o.gh, x, y, th); o.link.setAttribute('x2', x); o.link.setAttribute('y2', y);
-          o.std.setAttribute('opacity', noise() ? Math.min(1, lt / .4) * (lt > 2.1 ? .35 : 1) : 0);
-          o.pl.setAttribute('stroke-dashoffset', 1 - plF);
-          o.ex.setAttribute('stroke-dashoffset', 1 - exF);
-          o.g.setAttribute('opacity', lt < STEP ? 1 : .28);
-          o.gh.setAttribute('opacity', lt < STEP ? 1 : 0);
-          if (lt >= 0 && lt < STEP) {
-            if (exF > 0) { const q = at(s.ex, exF); place(me, q[0], q[1], q[2]); }
-            else place(me, s.tr[0], s.tr[1], s.tr[2]);
-            say = lt < 1.0 ? `Replan ${k + 1} of 3: JEPath reads its pose` + (noise() ? ', with Gaussian noise added' : '')
-                : lt < 2.1 ? 'It chains the predicted ego-motions from the pose it read: the plan'
-                : 'The plan runs from the true pose' + (noise() ? ': shifted and turned by the error' : '');
+      // one clock for the four lanes: per replan, the noisy reading (0.7 s), then the executed path (1.6 s); hold, fade, loop
+      const render = (t) => lanes.forEach((ln) => {
+        ln.layer.setAttribute('opacity', t > TOTAL - .5 ? ((TOTAL - t) / .5).toFixed(3) : 1);
+        let pos = ln.ep.end, named = false;
+        ln.S.forEach((o, k) => {
+          const lt = t - k * STEP, s = o.s, on = lt >= 0, cur = on && lt < STEP;
+          const rdF = ease(lt / .7), exF = on ? ease((lt - .8) / 1.6) : 0;
+          const x = s.tr[0] + (s.rd[0] - s.tr[0]) * rdF, y = s.tr[1] + (s.rd[1] - s.tr[1]) * rdF;
+          o.rd.setAttribute('cx', x.toFixed(1)); o.rd.setAttribute('cy', y.toFixed(1)); o.link.setAttribute('x2', x.toFixed(1)); o.link.setAttribute('y2', y.toFixed(1));
+          o.rd.setAttribute('opacity', on ? (cur ? 1 : .5) : 0); o.link.setAttribute('opacity', on ? (cur ? .9 : .35) : 0);
+          o.ex.setAttribute('stroke-dashoffset', (1 - exF).toFixed(4));
+          if (cur) pos = exF > 0 ? at(s.ex, exF) : s.tr;
+          if (cur && ln.nz && lt < 2.1) {   // "+ 𝒩(0, σ²)" beside the reading as it lands; held about a second, then gone
+            const sp = spot(ln, k); named = true;
+            ln.nz.setAttribute('x', sp[0].toFixed(1)); ln.nz.setAttribute('y', sp[1].toFixed(1)); ln.nz.setAttribute('text-anchor', sp[2]);
+            ln.nz.setAttribute('opacity', (lt < 1.6 ? ease((lt - .3) / .3) : 1 - ease((lt - 1.6) / .5)).toFixed(3));
           }
         });
-        if (t >= 3 * STEP) { const e = ep.end; place(me, e[0], e[1], e[2]); say = noise() ? 'Each replan reads a new noisy pose and corrects the drift' : 'Without noise, the executed path is the plan'; }
-        okT.setAttribute('opacity', t >= 3 * STEP ? 1 : 0);
-        stepP.textContent = say;
-      };
-      // levels: buttons from Table 4's rows
-      const btns = LV.map((lv, i) => { const b = document.createElement('button'); b.type = 'button';
-        b.innerHTML = `${lv.label}<small>SR ${lv.sr}%</small>`; if (lv.std && lv.std !== '0') b.title = 'std ' + lv.std; b.setAttribute('aria-pressed', i === 0);
-        b.addEventListener('click', () => { lvl = i; btns.forEach((x, j) => x.setAttribute('aria-pressed', j === i)); build(); t0 = performance.now(); tPaused = 0; if (!playing) render(TOTAL - .01); });
-        box.appendChild(b); return b; });
-      // playback: loops while visible; paused by the button; still (final state) with reduced motion
+        if (ln.nz && !named) ln.nz.setAttribute('opacity', 0);
+        place(ln.me, pos[0], pos[1], pos[2]);
+      });
+      box.setAttribute('aria-label', `Illustration: the same episode at ${LV.length} levels of noise. At each replan, Gaussian noise with standard deviation sigma is added to the pose JEPath reads; the executed path drifts more as sigma grows, and each replan corrects it. ` +
+        LV.map((lv) => `${lv.label}${lv.pos ? ` (sigma ${lv.std})` : ''}: SR ${lv.sr}%`).join('; ') + '.');
+      // playback: loops while on screen, no controls (his call); the final state, still, with reduced motion
       const reduceN = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let playing = !reduceN, visible = false, t0 = performance.now(), tPaused = 0, raf = 0;
-      const tick = (now) => { raf = 0; if (!playing || !visible) return; render(((now - t0) / 1000) % TOTAL); raf = requestAnimationFrame(tick); };
-      const kick = () => { if (playing && visible && !raf) { t0 = performance.now() - tPaused * 1000; raf = requestAnimationFrame(tick); } };
-      const setBtn = () => { pauseB.textContent = playing ? 'Pause' : 'Play'; pauseB.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' the illustration'); };
-      pauseB.addEventListener('click', () => { if (playing) { tPaused = ((performance.now() - t0) / 1000) % TOTAL; playing = false; } else { playing = true; kick(); } setBtn(); });
-      new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (!visible && playing) tPaused = ((performance.now() - t0) / 1000) % TOTAL; kick(); }).observe(svg);
-      build(); render(playing ? 0 : TOTAL - .01); setBtn();
-      window.__noise = {miss: () => LV.map((lv) => episode(lv).miss.toFixed(1)), show: (i, t) => { playing = false; setBtn(); lvl = i; btns.forEach((x, j) => x.setAttribute('aria-pressed', j === i)); build(); render(t); }};
+      let visible = false, frozen = reduceN, t0 = performance.now(), tStop = 0, raf = 0;
+      const tick = (now) => { raf = 0; if (!visible || frozen) return; render(((now - t0) / 1000) % TOTAL); raf = requestAnimationFrame(tick); };
+      new IntersectionObserver((es) => {
+        const v = es[0].isIntersecting;
+        if (v && !visible) { visible = true; t0 = performance.now() - tStop * 1000; if (!raf) raf = requestAnimationFrame(tick); }
+        else if (!v && visible) { visible = false; tStop = ((performance.now() - t0) / 1000) % TOTAL; }
+      }).observe(box);
+      render(reduceN ? 3 * STEP + .01 : 0);
+      window.__noise = {miss: () => lanes.map((l) => l.ep.miss.toFixed(1)), show: (t) => { frozen = true; render(t); }};
     }
   }
 
-  /* results tabs: PADoom / Robustness / ProcTHOR; one panel at a time (all three show without the script) */
-  {
-    const list = document.querySelector('.rtabs');
-    const tabs = list ? [...list.querySelectorAll('[role=tab]')] : [];
-    if (tabs.length) {
-      const sec = document.getElementById('results');
-      const panels = tabs.map((b) => document.getElementById(b.getAttribute('aria-controls')));
-      const show = (i, focus) => {
-        tabs.forEach((b, j) => { const on = i === j; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; panels[j].hidden = !on; });
-        if (focus) tabs[i].focus();
-        syncWraps();
-      };
-      sec.classList.add('tabbed'); list.hidden = false;
-      tabs.forEach((b, i) => {
-        b.addEventListener('click', () => show(i));
-        b.addEventListener('keydown', (e) => {
-          const k = {ArrowRight: 1, ArrowLeft: -1}[e.key];
-          if (k) { e.preventDefault(); show((i + k + tabs.length) % tabs.length, true); }
-          else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); show(e.key === 'Home' ? 0 : tabs.length - 1, true); }
-        });
-      });
-      const fromHash = panels.findIndex((p) => '#' + p.id === location.hash);
-      show(fromHash < 0 ? 0 : fromHash);
-    }
-  }
 
   /* Copy buttons (BibTeX, the get-started commands): clipboard API, else select the text; the result is also announced */
   const status = document.getElementById('copy-status');
@@ -958,17 +880,6 @@ python scripts/benchmark_files.py unpack</pre>
     });
   });
 }
-/* robustness bars: per-bar tooltip (hover, focus) */
-(function(){
-  const w = document.querySelector('.nchart .nwrap'); if (!w) return;
-  const tip = w.querySelector('.ntip'), svg = w.querySelector('svg');
-  function show(g){ const r = g.querySelector('path').getBoundingClientRect(), b = w.getBoundingClientRect();
-    tip.textContent = g.dataset.tip; tip.hidden = false; const half = tip.offsetWidth / 2;
-    tip.style.left = Math.min(Math.max(r.left + r.width / 2 - b.left, half), b.width - half) + 'px'; tip.style.top = (r.top - b.top - 22) + 'px'; }
-  function hide(){ tip.hidden = true; }
-  svg.querySelectorAll('.bar').forEach(g => { g.addEventListener('pointerenter', () => show(g)); g.addEventListener('pointerleave', hide);
-    g.addEventListener('focus', () => show(g)); g.addEventListener('blur', hide); });
-})();
 </script>
 </body>
 </html>
