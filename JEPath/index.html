@@ -10,20 +10,17 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="JEPath: a world model for first-person navigation">
 <meta property="og:description" content="A JEPA world model that predicts both the next visual features and its own ego-motion, for first-person navigation. ICLR 2027.">
-<!-- Social cards: og:url and og:image need the page's absolute URL. Once the page is online, uncomment and fill in:
 <meta property="og:url" content="https://lounesmd.github.io/JEPath/">
 <meta property="og:image" content="https://lounesmd.github.io/JEPath/static/img/methods_poster.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
--->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f1eefb'/%3E%3Cpath d='M8 25C12 17 17 12 25 8' fill='none' stroke='%234a3aa7' stroke-width='3.4' stroke-linecap='round' stroke-dasharray='0 5.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Math&amp;text=%F0%9D%92%A9%CF%83&amp;display=swap">
 <style>
-/* ===== tokens: camtrace greys + the JEPath violet (the "ours" rows and the dotted trail, nothing else) ===== */
 :root{
   --panel:#f4f5f7; --line:#e4e6ea; --line2:#d3d6dc;
   --ink:#0f1115; --ink2:#363b44; --note:#6b7280; --pm:#5f6673;
@@ -32,7 +29,6 @@
   --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   color-scheme:light;
 }
-/* fixed light page, also when a viewer sets data-theme="dark" on <html> */
 html,html[data-theme]{background:#fff;color:var(--ink);color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
@@ -45,14 +41,11 @@ sub{font-size:13px;line-height:0;vertical-align:-.28em}
 .nw{white-space:nowrap}
 .wrap{max-width:1136px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 
-/* ===== title block ===== */
-.hero{text-align:center;padding:clamp(24px,4.5vh,44px) 0 0}  /* air above the name; the teaser below adapts */
+.hero{text-align:center;padding:clamp(24px,4.5vh,44px) 0 0}
 h1{margin:0;font-weight:600}
-.wordmark{position:relative;display:inline-block;padding-bottom:.1em;font-size:clamp(44px,4.4vw,56px);font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--violet);background:linear-gradient(90deg,#2a1f6e,#6f5ee6 60%,#a99fe8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}  /* the TL;DR's JEPath style (his call) */
-.colon{font-size:0}  /* the full title "JEPath: a world model ..." for screen readers and copy-paste */
-/* the one decorative touch: a thin dotted path under the name, dark violet fading to light violet (gradient in the SVG) */
+.wordmark{position:relative;display:inline-block;padding-bottom:.1em;font-size:clamp(44px,4.4vw,56px);font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--violet);background:linear-gradient(90deg,#2a1f6e,#6f5ee6 60%,#a99fe8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.colon{font-size:0}
 .trail{position:absolute;left:50%;bottom:-.05em;width:2.5em;height:.16em;transform:translateX(-50%);overflow:visible;fill:none;stroke:url(#trail-grad);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:0 7}
-/* the paper's title line: never smaller than a section heading (h2) */
 .subtitle{display:block;margin-top:8px;text-wrap:balance;font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.018em;line-height:1.25}
 .venue{margin:14px 0 0;font:700 clamp(20px,2.2vw,26px)/1.3 var(--sans);letter-spacing:.02em;color:var(--ink)}
 .authors{margin:8px 0 0;font-size:19px;line-height:1.45;text-wrap:balance}
@@ -71,30 +64,24 @@ h1{margin:0;font-weight:600}
 .btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .btn.soon{border-color:var(--line2);color:var(--note);cursor:default}
 .soon-l::before{content:"\00b7";margin:0 6px 0 -1px}
-/* hover only where there is a real hover (on touch screens it would stick after a tap) */
 @media (hover:hover){
   .btn:hover{background:var(--ink);color:#fff}
   .btn.soon:hover{background:#fff;color:var(--note)}
   .vbtn:hover{opacity:1}
 }
 
-/* ===== teaser: the explainer video (1920 x 1080), the column's full width ===== */
 .teaser-fig{margin:18px 0 0}
 .teaser{position:relative;width:100%;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden}
 .teaser video,.clip video{width:100%;height:100%;object-fit:cover}
-/* small pause / play button on the videos (shown by the script, which then turns off the browser's own controls:
-   without the script, those controls stay) */
 .vbtn{position:absolute;right:12px;bottom:12px;width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid var(--line2);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;opacity:.85;transition:opacity .15s}
-.clip .vbtn{right:auto;left:12px}  /* bottom left of the seed-43 panel: open floor that neither run crosses */
+.clip .vbtn{right:auto;left:12px}
 .vbtn:focus-visible{opacity:1}
 .vbtn:focus-visible{outline:2px solid #fff;outline-offset:1px;box-shadow:0 0 0 5px var(--ink)}
 .vbtn svg{width:14px;height:14px;fill:currentColor}
 .vbtn .i-play,.vbtn.paused .i-pause{display:none}
 .vbtn.paused .i-play{display:block}
-.vbtn .i-replay,.vbtn.ended .i-pause,.vbtn.ended .i-play{display:none}  /* a clip played once: replay */
+.vbtn .i-replay,.vbtn.ended .i-pause,.vbtn.ended .i-play{display:none}
 .vbtn.ended .i-replay{display:block}
-/* chapter bar under the teaser: one segment per part, width = its duration; click = jump (to the clicked point
-   inside the part), the violet fill = progress; on narrow screens the labels give way to the current part's name */
 .chapters{display:flex;gap:5px;margin:10px 0 0}
 .chap{flex-basis:0;min-width:0;margin:0;padding:6px 0 2px;border:0;background:none;cursor:pointer;text-align:left;font:500 13px/1.25 var(--sans);color:var(--note)}
 .chap .trk{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
@@ -107,7 +94,6 @@ h1{margin:0;font-weight:600}
 @media (max-width:720px){.chap .lab{display:none}.chapnow{display:block}}
 .teaser-fig figcaption{max-width:780px;margin:12px auto 0;text-align:center;text-wrap:balance;font-size:15px;line-height:1.5;color:var(--note)}
 
-/* ===== TL;DR + abstract + method ===== */
 .aprose{max-width:720px;margin:28px auto 0}
 .aprose p{margin:0 0 16px;font-size:17.5px;line-height:1.7;color:var(--ink2);text-wrap:pretty}
 .aprose b{font-weight:600;color:var(--ink)}
@@ -115,13 +101,10 @@ h1{margin:0;font-weight:600}
 .tldr{max-width:820px;margin:52px auto 0;text-align:center}
 .tldr p{margin:0;text-wrap:balance;font-size:23px;line-height:1.5;letter-spacing:-.01em}
 .tldr .tldr-k{margin-right:.3em;font-size:1.25em;font-weight:800;letter-spacing:-.01em;color:var(--violet);vertical-align:baseline}
-/* the two key phrases: ink, not violet (right under the teaser, a violet "ego-motion" would read as a legend for
-   the video's violet path, which is the recorded episode, not a JEPath prediction); each stays on one line */
 .tldr .k{font-weight:700;color:var(--violet);white-space:nowrap}
-.tldr .brand{font-weight:700;color:var(--violet)}  /* plain purple like the key phrases, no longer the title's gradient (his call 2026-12-21) */
+.tldr .brand{font-weight:700;color:var(--violet)}
 section.abstract{max-width:860px;margin:56px auto 0;padding:36px clamp(18px,5vw,60px) 42px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(20,20,40,.06),0 8px 24px rgba(20,20,40,.10)}
 .abstract h2{margin:0}
-/* folded abstract: the title and a chevron are the toggle; closed, the card shrinks to the title */
 .abstract summary{display:flex;align-items:center;justify-content:center;gap:16px;list-style:none;cursor:pointer;border-radius:8px}
 .abstract summary::-webkit-details-marker{display:none}
 .abstract summary::after{content:"";flex:none;width:11px;height:11px;margin-top:-7px;border-right:3px solid var(--ink2);border-bottom:3px solid var(--ink2);transform:rotate(45deg);transition:transform .2s ease,margin .2s ease}
@@ -132,40 +115,26 @@ section.abstract:has(details:not([open])){padding-top:24px;padding-bottom:24px}
 @media (prefers-reduced-motion:reduce){.abstract summary::after{transition:none}}
 .abstract p{max-width:740px;margin:18px auto 0;color:var(--ink2);line-height:1.7;text-wrap:pretty}
 section{margin-top:96px;scroll-margin-top:24px}
-h2{max-width:1000px;margin:0 auto;text-align:center;text-wrap:balance;font-size:clamp(28px,3vw,38px);line-height:1.15;letter-spacing:-.03em;font-weight:800}  /* bold and big (his call) */
+h2{max-width:1000px;margin:0 auto;text-align:center;text-wrap:balance;font-size:clamp(28px,3vw,38px);line-height:1.15;letter-spacing:-.03em;font-weight:800}
 .mfig{margin:28px 0 0}
 .mfig a{display:block;cursor:zoom-in}
-/* the whole figure fits its column; on phones (<= 700 px) it keeps readable labels at 860 px and scrolls sideways */
 .mfig img{width:100%}
-/* the model figure (the paper's Figure 3) right under the Training step (his call 2026-12-21): centred and narrower; on
-   phones as wide as the column, no sideways scroll (its labels stay legible, a tap opens the full-size image) */
 .mfig.mfig-model{max-width:540px;margin-left:auto;margin-right:auto}
 .mfig.mfig-model img{width:100%;max-width:100%}
-/* focus ring of the figure link: the link fills its scrolling wrapper, which would clip a ring drawn outside it,
-   so the ring goes on the wrapper (or, without :has, just inside the link) */
 .mfig a:focus-visible{outline-offset:-2px}
 .mfig .tscroll:has(a:focus-visible){outline:2px solid var(--ink);outline-offset:3px;-webkit-mask-image:none;mask-image:none}
 .mfig .tscroll:has(a:focus-visible) a{outline:none}
 .mfig figcaption{max-width:940px;margin:14px auto 0;text-align:center;text-wrap:balance;font-size:14.5px;line-height:1.55;color:var(--note)}
 .mfig figcaption b,.tfig>figcaption b{font-weight:600;color:var(--ink2)}
 
-/* ===== results ===== */
 .lead{max-width:720px;margin:12px auto 0;text-align:center;text-wrap:balance;color:var(--ink2)}
 .tfig{width:fit-content;max-width:100%;margin:32px auto 0}
 .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-/* while there is more to the right, the cut edge fades (the script sets .more, and --fade: as wide as what is hidden,
-   12 to 36 px, so a sliver does not dim a whole column); not while it shows a focus ring */
 .tscroll.more{-webkit-mask-image:linear-gradient(to left,transparent,#000 var(--fade,36px));mask-image:linear-gradient(to left,transparent,#000 var(--fade,36px))}
 .tscroll.more:focus-visible{-webkit-mask-image:none;mask-image:none}
 .tfig>figcaption,.box .cap{margin:14px 0 0;font-size:14.5px;line-height:1.55;color:var(--note);text-wrap:pretty}
-.tfig>figcaption{width:0;min-width:100%}  /* as wide as the table, never wider */
+.tfig>figcaption{width:0;min-width:100%}
 
-/* tables: plain; bold = best, underline = second best, violet row = ours.
-   Decimals align: each number sits right-aligned in a 2.05em box, the ± in a 2.05em box (empty for single-seed
-   cells). Bold digits are a little wider than regular ones: a slight tracking keeps the decimal points within 0.3 px
-   whether the browser rounds glyph advances (Linux Chromium: 0.22 px measured) or not (macOS).
-   The boxes have a MIN width: with a reader's own text spacing (WCAG 1.4.12) or a wider fallback font, a box grows
-   (and its column with it) instead of letting digits run under the sticky method column or into the next number. */
 .t{margin:0 auto;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.3;font-variant-numeric:tabular-nums}
 .t th,.t td{padding:7px 10px;white-space:nowrap;vertical-align:baseline}
 .t th{font-weight:500}
@@ -184,21 +153,18 @@ h2{max-width:1000px;margin:0 auto;text-align:center;text-wrap:balance;font-size:
 .t .v{display:inline-flex;justify-content:flex-end;min-width:2.05em;text-align:right}
 .t .v.b{font-weight:600;letter-spacing:-.01em}
 .t .v.u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-/* the marks, also for screen readers (alt text of empty generated content: not drawn, not copied) */
 .t .v.b::after{content:"" / " (best)"}
 .t .v.u::after{content:"" / " (second best)"}
 .t .pm{display:inline-block;min-width:2.05em;margin-left:.2em;text-align:left;font-size:13px;color:var(--pm)}
-.t .pm:empty::before{content:"\00a0"}  /* single-seed rows keep the height of their neighbours */
+.t .pm:empty::before{content:"\00a0"}
 .t tbody.ours tr{background:var(--wash)}
 .t tbody.ours>tr>*{border-top:1px solid var(--line2);border-bottom:1px solid var(--ink)}
 .t tbody.ours th[scope=row]{background:var(--wash);color:var(--violet);font-weight:600}
 .t tbody.ours .v{color:var(--violet)}
 .t tbody.ours .pm{color:var(--violet-pm)}
 .ours-tag{font-weight:500}
-/* when a table scrolls sideways (phones), a hairline marks its sticky method column */
 .tscroll.scrolled .t th[scope=row],.tscroll.scrolled .t thead tr>:first-child{box-shadow:inset -1px 0 0 var(--line2)}
 
-/* the two-run clip (1608 x 600): the column's full width, one caption under each half */
 .runfig{margin:28px 0 0}
 .clip{position:relative;aspect-ratio:1608/600;background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden}
 .runfig figcaption{margin-top:10px;font-size:14.5px;line-height:1.5;color:var(--note)}
@@ -216,9 +182,6 @@ h2{max-width:1000px;margin:0 auto;text-align:center;text-wrap:balance;font-size:
 
 #method .mfig{margin-top:28px}
 
-/* results: the four blocks stacked in the old tabs' order (Environments, Short horizon, Robustness, Long horizon), all on
-   the page, no buttons (his call 2026-12-21); each block = eyebrow, claim, then its clips, figure or table; a hairline
-   splits them (none above the first, right under the section title) */
 .env{margin-top:56px;padding-top:48px;border-top:1px solid var(--line);scroll-margin-top:24px}
 .env:first-of-type{margin-top:36px;padding-top:0;border-top:0}
 .eyebrow{margin:0;text-align:center;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
@@ -232,8 +195,6 @@ h2{max-width:1000px;margin:0 auto;text-align:center;text-wrap:balance;font-size:
 .subres .tfig{margin-top:20px}
 .tfig .cap{width:0;min-width:100%;margin:14px 0 0;font-size:14.5px;line-height:1.55;color:var(--note);text-wrap:pretty}
 .env .wpair+.tfig,.env .runfig+.tfig{margin-top:40px}
-/* the two small tables (noise, ProcTHOR): a caption wider than the table, the table centred above it */
-/* robustness: the pose-noise illustration, one lane per noise level (Table 4's rows), all playing at once (his call 2026-12-21) */
 .noisefig{max-width:880px;margin:30px auto 0}
 .nlanes{border:1px solid var(--line);border-radius:10px;background:#fbfbfc;overflow:hidden}
 .nlane{display:grid;grid-template-columns:136px minmax(0,1fr) 76px;grid-template-areas:"lab svg sr";align-items:center;column-gap:10px;padding:0 16px}
@@ -251,9 +212,8 @@ h2{max-width:1000px;margin:0 auto;text-align:center;text-wrap:balance;font-size:
 .lg-goal{width:12px;height:12px;border-radius:50%;border:1.5px dashed #c0392b;background:#fbeceb}
 .noisefig .cap{margin:12px 0 0;text-align:center;font-size:14.5px;line-height:1.55;color:var(--note);text-wrap:pretty}
 .math{font-family:'Noto Sans Math',var(--sans)}
-.nz{font:600 19px 'Noto Sans Math',var(--sans);fill:var(--violet);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}   /* halo: legible over a path */
+.nz{font:600 19px 'Noto Sans Math',var(--sans);fill:var(--violet);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 @media (max-width:600px){.nlane{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab sr" "svg svg";padding:8px 12px 0}.nlab{display:flex;align-items:baseline;gap:8px;font-size:14px}.nlab small{font-size:12px}.nsr{font-size:12.5px}.nsr b{display:inline;font-size:14px}.nz{font-size:30px;stroke-width:8px}}
-/* environments block: one column per environment, its four looping clips stacked (his call 2026-12-21: columns, not rows) */
 .ecols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
 .eblock h4{margin:0 0 10px;text-align:center;font-size:18px;font-weight:600;line-height:1.3;color:var(--ink)}
 .eblock h4 span{display:block;font-size:14px;font-weight:400;color:var(--note)}
@@ -263,7 +223,6 @@ h2{max-width:1000px;margin:0 auto;text-align:center;text-wrap:balance;font-size:
 #env-robust .tfig,#procthor.tfig{width:min(620px,100%)}
 #env-robust .tfig .t,#procthor .t{margin:0 auto}
 
-/* ===== BibTeX: one field per line, never wrapped; where the entry is wider than its box it scrolls inside it ===== */
 #start .slead{margin:20px auto 0;text-align:center;font-size:19px;color:var(--ink)}
 #start .snote{max-width:760px;margin:18px auto 0;text-align:center;color:var(--ink2);line-height:1.65;text-wrap:pretty}
 #start .snote a{color:var(--violet)}
@@ -271,52 +230,45 @@ h2{max-width:1000px;margin:0 auto;text-align:center;text-wrap:balance;font-size:
 .bib.cmd pre{padding-right:120px}
 .bib{position:relative;margin:24px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:6px}
 .bib pre{margin:0;padding:18px 20px;overflow-x:auto;font:400 14px/1.65 var(--mono);color:var(--ink);white-space:pre}
-.copy{position:absolute;top:10px;right:10px;height:34px;min-width:92px;justify-content:center;padding:0 13px;font-size:14px}  /* "Copy", "Copied", "Selected": one width */
+.copy{position:absolute;top:10px;right:10px;height:34px;min-width:92px;justify-content:center;padding:0 13px;font-size:14px}
 
-/* ===== footer ===== */
 footer{margin:96px 0 0;padding:20px 0 32px;border-top:1px solid var(--line);text-align:center;font-size:13.5px;color:var(--note)}
 footer p{margin:0}
 
-/* ===== responsive ===== */
 @media (max-width:1119px){
   .pair{grid-template-columns:minmax(0,1fr);row-gap:20px}
   .box{grid-row:auto;display:block;width:100%;max-width:640px;margin-inline:auto}
 }
-/* compact tables up to 840 px, where the full-size Table 1 (759 px) would no longer fit its column */
 @media (max-width:840px){
-  .t{font-size:14.5px}  /* not 14px: there a bold digit rounds a whole pixel wider than a regular one */
+  .t{font-size:14.5px}
   .t th,.t td,.box .t th,.box .t td{padding-left:4px;padding-right:4px}
   .t th[scope=row],.t thead tr>:first-child,.box .t th[scope=row],.box .t thead tr>:first-child{padding-left:8px;padding-right:8px}
   .t tr.grp th{padding-left:8px}
   .t tr.grp th span{left:8px}
 }
-/* the entry no longer fits beside the Copy button: Copy goes above it (6 px apart: room for the entry's focus ring) */
 @media (max-width:967px){
   .bib{display:flex;flex-direction:column}
   .copy{position:static;align-self:flex-end;margin:10px 10px 0}
   .bib.cmd pre{padding-right:16px;font-size:12.5px}
   .bib pre{margin-top:6px;padding-top:4px}
 }
-/* landscape phones and small tablets: phone gutters and a tighter ± gap, so Table 1 fits its column from 668 px
-   (from 721 px it fits with the normal gutters) */
 @media (min-width:601px) and (max-width:720px){
   .wrap{padding:0 16px}
   .t th,.t td,.box .t th,.box .t td{padding-left:3px;padding-right:3px}
   #t-planning .pm{margin-left:.1em}
 }
-/* phones: the method figure keeps readable labels at 860 px and scrolls sideways */
 @media (max-width:700px){
   .mfig img{width:860px;max-width:none}
 }
 @media (max-width:610px){
-  .links{max-width:400px;margin-inline:auto}  /* 3 + 2 buttons, never 4 + 1 */
+  .links{max-width:400px;margin-inline:auto}
 }
 @media (max-width:600px){
   body{font-size:16px}
   .subtitle{margin-top:6px}
   .authors{font-size:16px;margin-top:8px}
   .affil{font-size:14px}
-  .affil span{margin:0 6px;white-space:normal}  /* still one block each, but free to wrap with wider text spacing */
+  .affil span{margin:0 6px;white-space:normal}
   .logo-su{height:30px}
   .logo-va{height:19px}
   .links{margin-top:14px}
@@ -332,11 +284,8 @@ footer p{margin:0}
   .ft-sub{display:none}
 }
 @media (max-width:520px){
-  .affil span{display:block;text-wrap:balance}  /* one affiliation per line */
+  .affil span{display:block;text-wrap:balance}
 }
-/* narrow phones: the small tables still fit, with each ± under its number (Table 1 keeps it inline and scrolls
-   sideways). The number and the ± are right-aligned in a box as wide as "SPL ↑" (equal columns); the box's right
-   padding centres the visible digits, not the box, under the header */
 @media (max-width:460px){
   .t.stack .v,.t.stack .pm{display:block;width:38px;margin:0 auto;padding-right:4px}
   .t.stack .pm{text-align:right;margin-top:1px}
@@ -351,18 +300,15 @@ footer p{margin:0}
   .links .btn{padding:0 10px;gap:6px}
 }
 @media (max-width:350px){
-  /* the stacked tables still fit at 320 px */
   .box{padding-left:4px;padding-right:4px}
   .box h3,.box .find,.box .cap{padding-left:6px;padding-right:6px}
   .t.stack .v,.t.stack .pm{width:34px;padding-right:3px}
   .t{font-size:13.5px}
 }
-/* touch screens of any width: 44 px targets */
 @media (pointer:coarse){
   .btn,.copy{height:44px}
   .vbtn{width:44px;height:44px}
 }
-/* Windows high contrast: the transparent logos keep a white ground */
 @media (forced-colors:active){
   .logos img{forced-color-adjust:none;background:#fff;padding:4px 6px;border-radius:3px}
 }
@@ -372,7 +318,6 @@ footer p{margin:0}
 <body>
 <div class="wrap">
 
-<!-- ===== title block ===== -->
 <header class="hero">
   <h1><span class="wordmark">JEPath<span class="colon">:</span><svg class="trail" viewBox="0 0 220 14" aria-hidden="true" focusable="false"><defs><linearGradient id="trail-grad" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="216" y2="0"><stop offset="0" stop-color="#2a1f6e"/><stop offset=".5" stop-color="#6f5ee6"/><stop offset="1" stop-color="#a99fe8"/></linearGradient></defs><path d="M4 10C60 2 150 2 216 9"/></svg></span> <span class="subtitle">a world model for <span class="nw">first-person</span> navigation</span></h1>
   <p class="venue">ICLR 2027</p>
@@ -383,7 +328,6 @@ footer p{margin:0}
     <img class="logo-va" src="static/img/logo_valeoai.png" width="719" height="160" alt="valeo.ai">
   </div>
 
-  <!-- ===== LINKS: every URL of the page is in this block ===== -->
   <nav class="links" aria-label="Links">
     <a class="btn" href="https://arxiv.org/abs/2612.29746" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 20 12 4l7.5 16M7.6 13.5h8.8"/></svg>arXiv<span class="vh"> (opens in a new tab)</span></a>
     <a class="btn" href="https://github.com/LounesMD/JEPath" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg>Code<span class="vh"> (opens in a new tab)</span></a>
@@ -393,10 +337,6 @@ footer p{margin:0}
 </header>
 
 <main>
-<!-- ===== hero clip (his call 2026-12-21, replacing the 2:18 explainer teaser): a model-free policy and three world models
-     side by side, what goes in and what comes out. Source teaser/archs.html, rendered by teaser/render_clip.py
-     (PAGE=archs.html). The explainer (teaser/teaser.html, static/video/teaser.*, its chapter bar from facts.json teaser)
-     is off the page; the chapter-bar script below stays inert without #teaser. ===== -->
 <figure class="teaser-fig">
   <div class="teaser vid" id="methods">
     <video autoplay muted playsinline controls preload="auto" poster="static/img/methods_poster.jpg" width="1920" height="1080" aria-label="Four approaches side by side, drawn as diagrams. GCIQL and GCBC, two model-free policies: the current image goes through a trained CNN, its feature is joined with the goal (distance and bearing), and an MLP scores the 19 actions; the best one is the action taken, with no world model. DINO-WM prop: images, the absolute pose (x, y, theta) and the action go in; the pose is embedded and joined to every image token, and a causal ViT predicts the next latents of both the image and the pose. NWM: images and the action go in through a frozen SD-VAE, and a diffusion transformer generates the next frame by denoising it over 25 steps. JEPath: only images and the action go in, through a frozen DINOv2, and a causal ViT predicts the next latents and the ego-motion.">
@@ -407,12 +347,9 @@ footer p{margin:0}
   </div>
 </figure>
 
-<!-- ===== TL;DR (facts.json tldr sentence 1; then the abstract's PADoom claim, the paper's scope, with "on seen and
-     on unseen maps" from tldr sentence 3) shortened (his call 2026-12-20), then the abstract (verbatim) in a grey raised box ===== -->
 <div class="tldr"><p><span class="tldr-k">TL;DR</span> <span class="brand">JEPath</span> is a JEPA world model that predicts, from visual observations and actions only, both <span class="k">the next visual features</span> and <span class="k">its own <span class="nw">ego-motion</span></span>. Because it predicts its own motion rather than an absolute position, it plans as well on <span class="k">maps it has never seen</span>.</p></div>
 
 <section class="abstract" aria-labelledby="abstract-h">
-  <!-- folded by default, the title opens it (Elias's review 2026-12-21); find-in-page still finds and opens it -->
   <details>
     <summary><h2 id="abstract-h">Abstract</h2></summary>
     <p>JEPA world models combined with test-time trajectory optimization have recently achieved strong results on tasks conditioned on a single goal image. However, most of these results assume fully observable environments, and their adaptation to first-person navigation raises specific challenges. In this study, we introduce PADoom, a benchmark built on ViZDoom where the same environments and trajectories can be observed either from a fully observable top-down view or from a first-person view. We show that perceptual aliasing, where different locations produce nearly identical observations, requires combining visual and spatial information, and that the spatial signal must avoid absolute position encoding to generalize across maps. Based on these findings, we propose JEPath, a new JEPA world model that jointly predicts future visual features and ego-motion from observations and actions. Unlike models that predict absolute position, JEPath predicts motion and integrates it along candidate paths. The planner scores paths by distance to the goal rather than visual similarity, while still relying on vision to handle navigation-relevant scene structure such as obstacles. On PADoom, JEPath outperforms recent world models and goal-conditioned policies for first-person navigation. It also generalizes substantially better to unseen maps, where competing methods experience a pronounced performance drop. With the same recipe, JEPath also outperforms the world-model baselines in DMLab mazes and on long-horizon navigation in photorealistic ProcTHOR environments.</p>
@@ -420,14 +357,11 @@ footer p{margin:0}
 </section>
 
 
-<!-- ===== method figure (from the release README) ===== -->
 <section id="method" aria-labelledby="method-h">
   <h2 id="method-h">Approach: observe, imagine, plan</h2>
   <div class="aprose">
     <p id="model-train-h"><span class="anum" aria-hidden="true">1</span><b>Training.</b> A frozen DINOv2 encodes each frame. From the latest features and an action, a causal predictor predicts <b>the next frame's features and the step's <span class="nw">ego-motion</span></b>. It never reads a pose: the recorded poses only serve as targets for the motion.</p>
   </div>
-  <!-- the paper's Figure 3 (the model: what is trained, from what, against which targets) under the Training step (his call
-       2026-12-21); cropped from the arXiv PDF (facts.json model_figure); no caption, like the method figure -->
   <figure class="mfig mfig-model">
     <a href="static/img/model.png" target="_blank" rel="noopener"><img src="static/img/model.png" width="1569" height="1253" alt="Model figure (Figure 3 of the paper). The context frames go through the frozen DINOv2 encoder; the trained predictor reads their latents and the action, and predicts the next latent and the step's ego-motion. The next frame, through the same frozen encoder, gives the target latent for the image loss; the two recorded poses give the target ego-motion for the pose loss, the only place where poses enter."><span class="vh"> (opens the full-size figure)</span></a>
   </figure>
@@ -441,15 +375,11 @@ footer p{margin:0}
   </figure>
 </section>
 
-<!-- ===== results, one block per environment: claim, then the real runs, then the paper's numbers ===== -->
 <section id="results" aria-labelledby="results-h">
   <h2 id="results-h">Key results</h2>
 
-  <!-- Environments: what each benchmark looks like from the inside (data-collection footage, no JEPath run; clips from the
-       slide deck's env videos, the page's paired PADoom clip and the release's padoom_sample; 2026-12-20, his call) -->
   <article class="env" id="env-envs" aria-labelledby="envs-h">
     <p class="eyebrow">Benchmarks <span>· seen from the inside</span></p>
-    <!-- heading: his wording 2026-12-21; the count and its sources are facts.json envs_heading_note -->
     <h3 id="envs-h">Evaluated on 3,000+ trajectories in four environments</h3>
     <div class="ecols">
     <div class="eblock" id="envs-pdoom">
@@ -491,12 +421,10 @@ footer p{margin:0}
     </div>
   </article>
 
-  <!-- PADoom: the two-run clip (make_page_videos.py pair --true-only --free-only), Table 1, Table 4 -->
   <article class="env" id="env-padoom" aria-labelledby="planning-h">
     <p class="eyebrow">PADoom <span>· ViZDoom, first person</span></p>
     <h3 id="planning-h">JEPath is general enough to plan on seen and unseen maps</h3>
   <figure class="runfig" id="runs">
-    <!-- the clip loads when the reader gets near (preload="none", then the script), and plays while on screen -->
     <div class="clip vid">
       <video data-lazy muted playsinline controls preload="none" poster="static/img/goals_k20_k25_poster.jpg" width="1608" height="600" aria-label="Two real JEPath runs side by side, seen from above, from the same start pressed against a wall to two goals behind it. At each replan a bundle of light imagined paths appears; the agent then moves and its true path is drawn in black, going round the wall by the north to the goal in red; each panel stops once its run is inside the success radius. Each panel has a small first-person view.">
         <source src="static/video/goals_k20_k25.webm" type="video/webm">
@@ -542,14 +470,9 @@ footer p{margin:0}
 
   </article>
 
-  <!-- Robustness: Table 4 (noise on the pose) -->
   <article class="env" id="env-robust" aria-labelledby="posenoise-h">
     <p class="eyebrow">PADoom <span>· noise on the pose</span></p>
     <h3 id="posenoise-h">JEPath is robust to noise on the pose</h3>
-    <!-- illustration of WHERE the noise goes (paper 04_experiments: JEPath reads the true pose at each replan; Table 4 adds
-         Gaussian noise to that pose): one lane per Table 4 level, the same episode in each, all playing at once, no buttons;
-         a "+ 𝒩(0, σ²)" label marks each noisy reading; the bar chart is gone, the lanes print the SR (his calls 2026-12-21).
-         Geometry is illustrative; the SR printed on each lane is Table 4's. -->
     <figure class="noisefig" id="noisefig" data-levels="[{&quot;label&quot;: &quot;No noise&quot;, &quot;std&quot;: &quot;0&quot;, &quot;pos&quot;: 0, &quot;deg&quot;: 0, &quot;sr&quot;: &quot;73.9&quot;}, {&quot;label&quot;: &quot;Small noise&quot;, &quot;std&quot;: &quot;10 u, 5°&quot;, &quot;pos&quot;: 10, &quot;deg&quot;: 5, &quot;sr&quot;: &quot;72.0&quot;}, {&quot;label&quot;: &quot;Medium noise&quot;, &quot;std&quot;: &quot;25 u, 10°&quot;, &quot;pos&quot;: 25, &quot;deg&quot;: 10, &quot;sr&quot;: &quot;69.5&quot;}, {&quot;label&quot;: &quot;Strong noise&quot;, &quot;std&quot;: &quot;50 u, 20°&quot;, &quot;pos&quot;: 50, &quot;deg&quot;: 20, &quot;sr&quot;: &quot;59.7&quot;}]">
       <div class="nlanes" role="img" aria-label="Illustration: the same episode at four levels of noise. At each replan, Gaussian noise is added to the pose JEPath reads; the executed path drifts more as the noise grows, and each replan corrects it."></div>
       <p class="nlegend"><span><i class="lg-read"></i>pose JEPath reads at each replan: true pose + <span class="math">𝒩(0, σ²)</span></span><span><i class="lg-exec"></i>executed path</span><span><i class="lg-goal"></i>goal, 25-unit success radius</span></p>
@@ -557,7 +480,6 @@ footer p{margin:0}
     </figure>
   </article>
 
-  <!-- ProcTHOR: the real-run pair, then Table 5 -->
   <article class="env" id="env-procthor" aria-labelledby="procthor-h">
     <p class="eyebrow">ProcTHOR <span>· photorealistic houses</span></p>
     <h3 id="procthor-h"><span class="nw">Long-horizon</span> navigation in ProcTHOR houses</h3>
@@ -597,8 +519,6 @@ footer p{margin:0}
 
 </section>
 
-<!-- ===== BibTeX ===== -->
-<!-- ===== get started (like valeoai.github.io/Reins #start): the release README's "Try it", word for word in substance ===== The by-hand commands were removed on his call (2026-12-21). -->
 <section id="start" aria-labelledby="start-h">
   <h2 id="start-h">Get started</h2>
   <p class="slead">Tell your favorite coding agent:</p>
@@ -634,11 +554,6 @@ footer p{margin:0}
   const play = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
   const hasIO = 'IntersectionObserver' in window;
 
-  /* videos: the HTML gives them the browser's own controls (so without this script they can still be paused and
-     played); the script swaps those for the small pause / play button. They play only while on screen and keep a
-     reader's pause. A clip without loop (the methods clip, the two real-run clips) plays once, keeps its last frame
-     and the button becomes a replay (Elias's review 2026-12-21); with reduced motion nothing plays by itself
-     (poster + native controls) */
   document.querySelectorAll('.vid').forEach((box) => {
     const v = box.querySelector('video');
     const btn = box.querySelector('.vbtn');
@@ -646,7 +561,7 @@ footer p{margin:0}
       v.removeAttribute('autoplay');
       v.autoplay = false;
       v.pause();
-      if (v.currentTime > 0) v.load();   /* back to the poster */
+      if (v.currentTime > 0) v.load();
       v.controls = true;
       btn.hidden = true;
       return;
@@ -670,13 +585,12 @@ footer p{margin:0}
     sync();
     if (hasIO) {
       new IntersectionObserver((entries) => entries.forEach((e) => {
-        if (e.isIntersecting) { if (!userPaused && v.paused && !v.ended) play(v); }   /* once ended, only the button replays */
+        if (e.isIntersecting) { if (!userPaused && v.paused && !v.ended) play(v); }
         else if (!v.paused) v.pause();
       }), {threshold: 0.25}).observe(v);
     } else if (!v.autoplay) play(v);
   });
 
-  /* teaser chapter bar: a click jumps to the clicked point of that part (keyboard: to its start) and plays */
   {
     const v = document.querySelector('#teaser video');
     const segs = [...document.querySelectorAll('#teaser-chapters .chap')];
@@ -706,7 +620,6 @@ footer p{margin:0}
     }
   }
 
-  /* environments block: each clip plays only while on screen; still with reduced motion */
   {
     const tiles = document.querySelectorAll('video.etile');
     if (!reduce && hasIO) {
@@ -718,7 +631,6 @@ footer p{margin:0}
     }
   }
 
-  /* the two-run clip starts loading about one screen before it scrolls into view */
   if (!reduce) {
     const lazy = document.querySelectorAll('video[data-lazy]');
     if (hasIO) {
@@ -729,10 +641,6 @@ footer p{margin:0}
     } else lazy.forEach((v) => { v.preload = 'auto'; });
   }
 
-  /* wide content (Table 1, the method figure and the BibTeX in narrow columns) scrolls sideways in its wrapper:
-     only then is the wrapper a named, focusable region (not when it holds a link: the link takes the focus, and the
-     arrow keys still scroll; Table 1 and the BibTeX are regions in the HTML, for readers without the script); a
-     hairline marks the sticky method column once scrolled, and the right edge fades while there is more to see */
   const wraps = [...document.querySelectorAll('.tscroll')];
   const edges = (w) => {
     const rest = w.scrollWidth - w.clientWidth - w.scrollLeft;
@@ -752,19 +660,13 @@ footer p{margin:0}
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncWraps);
   syncWraps();
 
-  /* pose-noise illustration: one lane per noise level (Table 4's rows), the same episode in each, all playing at once (no
-     buttons, his call 2026-12-21). At each replan JEPath reads its pose + Gaussian noise (fixed draws, in std units; a
-     "+ 𝒩(0, σ²)" label appears beside each noisy reading, his ask 2026-12-21), plans
-     from that reading and executes from the true pose; the next replan corrects the drift. The draws end the episode 0 / 8 /
-     18 / 39 units from the goal: inside the 25-unit success radius up to medium noise, outside it at strong noise. Geometry
-     is illustrative; the SR on each lane is Table 4's. */
   {
     const fig = document.getElementById('noisefig');
     if (fig) {
       const LV = JSON.parse(fig.dataset.levels), box = fig.querySelector('.nlanes'), NS = 'http://www.w3.org/2000/svg';
       const RED = '#c0392b', VIO = '#4a3aa7', INK = '#0f1115';
-      const W = 720, H = 112, CY = 56, START = [34, CY, 0], GOAL = [670, CY], R = 25, L = 225;   // lane units = world units
-      const NZ = [[0, -0.7, 0.2], [-0.3, 0.8, -0.6], [-0.5, 0.2, -0.5]];   // per replan: x, y and heading noise, in std units
+      const W = 720, H = 112, CY = 56, START = [34, CY, 0], GOAL = [670, CY], R = 25, L = 225;
+      const NZ = [[0, -0.7, 0.2], [-0.3, 0.8, -0.6], [-0.5, 0.2, -0.5]];
       const el = (tag, a, parent) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; };
       const bez = (a, b, c, d, n = 48) => Array.from({length: n + 1}, (_, i) => { const t = i / n, u = 1 - t;
         return [u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t*t*t*d[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1]]; });
@@ -786,7 +688,6 @@ footer p{margin:0}
       };
       const dpath = (pts) => 'M' + pts.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L');
       const place = (a, x, y, th) => a.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(th * 180 / Math.PI).toFixed(1)})`);
-      // one lane per level: its name and std on the left, the drawing, Table 4's SR on the right
       const lanes = LV.map((lv) => {
         const row = document.createElement('div'); row.className = 'nlane';
         row.innerHTML = `<p class="nlab">${lv.label}<small><span class="math">σ</span> = ${lv.pos ? lv.std : '0'}</small></p><p class="nsr">SR <b>${lv.sr}%</b></p>`;
@@ -800,19 +701,15 @@ footer p{margin:0}
           ex: el('path', {d: dpath(s.ex), fill: 'none', stroke: INK, 'stroke-width': 3.4, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1}, gEx),
           link: el('line', {x1: s.tr[0].toFixed(1), y1: s.tr[1].toFixed(1), stroke: VIO, 'stroke-width': 1.4, 'stroke-dasharray': '2 3'}, gRd),
           rd: el('circle', {r: 7, fill: '#fff', stroke: VIO, 'stroke-width': 2.6}, gRd)}));
-        const nz = lv.pos ? el('text', {class: 'nz', 'dominant-baseline': 'central', opacity: 0}, layer) : null;   // the noise, named
+        const nz = lv.pos ? el('text', {class: 'nz', 'dominant-baseline': 'central', opacity: 0}, layer) : null;
         if (nz) nz.textContent = '+ 𝒩(0, σ²)';
-        const me = el('g', {}, layer); el('circle', {r: 8, fill: INK}, me);   // no heading tick: it read as the path overshooting
+        const me = el('g', {}, layer); el('circle', {r: 8, fill: INK}, me);
         return {ep, S, me, layer, nz, spots: {}};
       });
       const STEP = 2.6, HOLD = 2.6, TOTAL = 3 * STEP + HOLD;
-      // where "+ 𝒩(0, σ²)" goes at replan k: the spot nearest the reading (a small bias to its right) whose box stays in
-      // the lane and clear of the agent, the goal, the start, the earlier readings and every path drawn by the end of that
-      // replan (the agent then walks the last one: wider margin). Measured on the rendered label, which is larger on
-      // phones; cached per replan and size
       const spot = (ln, k) => {
         const w = ln.nz.getComputedTextLength(), fs = parseFloat(getComputedStyle(ln.nz).fontSize) || 19;
-        const up = fs * .62, dn = fs * .42;   // its ink about the central baseline (measured: .57 fs up, .37 down) + a margin
+        const up = fs * .62, dn = fs * .42;
         const key = `${k}:${fs}:${Math.round(w)}`;
         if (ln.spots[key]) return ln.spots[key];
         const s = ln.S[k].s, rx = s.rd[0], ry = s.rd[1];
@@ -829,13 +726,12 @@ footer p{margin:0}
             const sc = Math.hypot(Math.max(x0 - rx, 0, rx - x1), Math.max(y0 - ry, 0, ry - y1)) + pen;
             if (sc < bs) { bs = sc; best = [x, y, a]; }
           }
-        if (w > 0) ln.spots[key] = best;   // only once the label is laid out (0 before)
+        if (w > 0) ln.spots[key] = best;
         return best;
       };
       const ease = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
       const at = (pts, f) => { const i = Math.min(pts.length - 2, Math.floor(f * (pts.length - 1))), u = f * (pts.length - 1) - i;
         return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u, Math.atan2(pts[i + 1][1] - pts[i][1], pts[i + 1][0] - pts[i][0])]; };
-      // one clock for the four lanes: per replan, the noisy reading (0.7 s), then the executed path (1.6 s); hold, fade, loop
       const render = (t) => lanes.forEach((ln) => {
         ln.layer.setAttribute('opacity', t > TOTAL - .5 ? ((TOTAL - t) / .5).toFixed(3) : 1);
         let pos = ln.ep.end, named = false;
@@ -847,7 +743,7 @@ footer p{margin:0}
           o.rd.setAttribute('opacity', on ? (cur ? 1 : .5) : 0); o.link.setAttribute('opacity', on ? (cur ? .9 : .35) : 0);
           o.ex.setAttribute('stroke-dashoffset', (1 - exF).toFixed(4));
           if (cur) pos = exF > 0 ? at(s.ex, exF) : s.tr;
-          if (cur && ln.nz && lt < 2.1) {   // "+ 𝒩(0, σ²)" beside the reading as it lands; held about a second, then gone
+          if (cur && ln.nz && lt < 2.1) {
             const sp = spot(ln, k); named = true;
             ln.nz.setAttribute('x', sp[0].toFixed(1)); ln.nz.setAttribute('y', sp[1].toFixed(1)); ln.nz.setAttribute('text-anchor', sp[2]);
             ln.nz.setAttribute('opacity', (lt < 1.6 ? ease((lt - .3) / .3) : 1 - ease((lt - 1.6) / .5)).toFixed(3));
@@ -858,7 +754,6 @@ footer p{margin:0}
       });
       box.setAttribute('aria-label', `Illustration: the same episode at ${LV.length} levels of noise. At each replan, Gaussian noise with standard deviation sigma is added to the pose JEPath reads; the executed path drifts more as sigma grows, and each replan corrects it. ` +
         LV.map((lv) => `${lv.label}${lv.pos ? ` (sigma ${lv.std})` : ''}: SR ${lv.sr}%`).join('; ') + '.');
-      // playback: loops while on screen, no controls (his call); the final state, still, with reduced motion
       const reduceN = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let visible = false, frozen = reduceN, t0 = performance.now(), tStop = 0, raf = 0;
       const tick = (now) => { raf = 0; if (!visible || frozen) return; render(((now - t0) / 1000) % TOTAL); raf = requestAnimationFrame(tick); };
@@ -873,7 +768,6 @@ footer p{margin:0}
   }
 
 
-  /* Copy buttons (BibTeX, the get-started commands): clipboard API, else select the text; the result is also announced */
   const status = document.getElementById('copy-status');
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     const src = document.getElementById(btn.dataset.copy), what = btn.dataset.what || 'Text';
