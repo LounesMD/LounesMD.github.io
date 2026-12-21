@@ -55,7 +55,6 @@ h1{margin:0;font-weight:600}
 /* the paper's title line: never smaller than a section heading (h2) */
 .subtitle{display:block;margin-top:8px;text-wrap:balance;font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.018em;line-height:1.25}
 .venue{margin:14px 0 0;font:700 clamp(20px,2.2vw,26px)/1.3 var(--sans);letter-spacing:.02em;color:var(--ink)}
-.venue .star{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif;font-weight:400}
 .authors{margin:8px 0 0;font-size:19px;line-height:1.45;text-wrap:balance}
 .au{white-space:nowrap}
 .au a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(74,58,167,.35)}
@@ -92,6 +91,8 @@ h1{margin:0;font-weight:600}
 .vbtn svg{width:14px;height:14px;fill:currentColor}
 .vbtn .i-play,.vbtn.paused .i-pause{display:none}
 .vbtn.paused .i-play{display:block}
+.vbtn .i-replay,.vbtn.ended .i-pause,.vbtn.ended .i-play{display:none}  /* a clip played once: replay */
+.vbtn.ended .i-replay{display:block}
 /* chapter bar under the teaser: one segment per part, width = its duration; click = jump (to the clicked point
    inside the part), the violet fill = progress; on narrow screens the labels give way to the current part's name */
 .chapters{display:flex;gap:5px;margin:10px 0 0}
@@ -120,6 +121,15 @@ h1{margin:0;font-weight:600}
 .tldr .brand{font-weight:700;color:var(--violet)}  /* plain purple like the key phrases, no longer the title's gradient (his call 2026-12-21) */
 section.abstract{max-width:860px;margin:56px auto 0;padding:36px clamp(18px,5vw,60px) 42px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(20,20,40,.06),0 8px 24px rgba(20,20,40,.10)}
 .abstract h2{margin:0}
+/* folded abstract: the title and a chevron are the toggle; closed, the card shrinks to the title */
+.abstract summary{display:flex;align-items:center;justify-content:center;gap:16px;list-style:none;cursor:pointer;border-radius:8px}
+.abstract summary::-webkit-details-marker{display:none}
+.abstract summary::after{content:"";flex:none;width:11px;height:11px;margin-top:-7px;border-right:3px solid var(--ink2);border-bottom:3px solid var(--ink2);transform:rotate(45deg);transition:transform .2s ease,margin .2s ease}
+.abstract details[open]>summary::after{margin-top:7px;transform:rotate(-135deg)}
+.abstract summary:hover::after{border-color:var(--violet)}
+.abstract summary:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+section.abstract:has(details:not([open])){padding-top:24px;padding-bottom:24px}
+@media (prefers-reduced-motion:reduce){.abstract summary::after{transition:none}}
 .abstract p{max-width:740px;margin:18px auto 0;color:var(--ink2);line-height:1.7;text-wrap:pretty}
 section{margin-top:96px;scroll-margin-top:24px}
 h2{max-width:1000px;margin:0 auto;text-align:center;text-wrap:balance;font-size:clamp(28px,3vw,38px);line-height:1.15;letter-spacing:-.03em;font-weight:800}  /* bold and big (his call) */
@@ -127,6 +137,10 @@ h2{max-width:1000px;margin:0 auto;text-align:center;text-wrap:balance;font-size:
 .mfig a{display:block;cursor:zoom-in}
 /* the whole figure fits its column; on phones (<= 700 px) it keeps readable labels at 860 px and scrolls sideways */
 .mfig img{width:100%}
+/* the model figure (the paper's Figure 3) right under the Training step (his call 2026-12-21): centred and narrower; on
+   phones as wide as the column, no sideways scroll (its labels stay legible, a tap opens the full-size image) */
+.mfig.mfig-model{max-width:540px;margin-left:auto;margin-right:auto}
+.mfig.mfig-model img{width:100%;max-width:100%}
 /* focus ring of the figure link: the link fills its scrolling wrapper, which would clip a ring drawn outside it,
    so the ring goes on the wrapper (or, without :has, just inside the link) */
 .mfig a:focus-visible{outline-offset:-2px}
@@ -361,7 +375,7 @@ footer p{margin:0}
 <!-- ===== title block ===== -->
 <header class="hero">
   <h1><span class="wordmark">JEPath<span class="colon">:</span><svg class="trail" viewBox="0 0 220 14" aria-hidden="true" focusable="false"><defs><linearGradient id="trail-grad" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="216" y2="0"><stop offset="0" stop-color="#2a1f6e"/><stop offset=".5" stop-color="#6f5ee6"/><stop offset="1" stop-color="#a99fe8"/></linearGradient></defs><path d="M4 10C60 2 150 2 216 9"/></svg></span> <span class="subtitle">a world model for <span class="nw">first-person</span> navigation</span></h1>
-  <p class="venue"><span class="star" aria-hidden="true">⭐</span> ICLR 2027 <span class="star" aria-hidden="true">⭐</span></p>
+  <p class="venue">ICLR 2027</p>
   <p class="authors"><span class="au"><a href="https://lounesmd.github.io/" target="_blank" rel="noopener">Lounès Meddahi<span class="vh"> (opens in a new tab)</span></a><sup>1,2</sup></span>, <span class="au"><a href="https://elias-ramzi.github.io/" target="_blank" rel="noopener">Elias Ramzi<span class="vh"> (opens in a new tab)</span></a><sup>2</sup></span>, <span class="au"><a href="https://yuan-yin.github.io/" target="_blank" rel="noopener">Yuan Yin<span class="vh"> (opens in a new tab)</span></a><sup>2</sup></span>, <span class="au"><a href="https://scholar.google.com/citations?user=elLfDv0AAAAJ" target="_blank" rel="noopener">Olivier Sigaud<span class="vh"> (opens in a new tab)</span></a><sup>1</sup></span>, <span class="au"><a href="https://thome.isir.upmc.fr/" target="_blank" rel="noopener">Nicolas Thome<span class="vh"> (opens in a new tab)</span></a><sup>4,3,1</sup></span></p>
   <p class="affil"><span><sup>1</sup>Sorbonne Université, CNRS, ISIR, Paris, France</span> <span><sup>2</sup>valeo.ai, Paris, France</span> <span><sup>3</sup>Institut universitaire de France</span> <span><sup>4</sup>ILLS, CNRS, Montreal, Canada</span></p>
   <div class="logos">
@@ -385,11 +399,11 @@ footer p{margin:0}
      is off the page; the chapter-bar script below stays inert without #teaser. ===== -->
 <figure class="teaser-fig">
   <div class="teaser vid" id="methods">
-    <video autoplay muted loop playsinline controls preload="auto" poster="static/img/methods_poster.jpg" width="1920" height="1080" aria-label="Four approaches side by side, drawn as diagrams. GCIQL and GCBC, two model-free policies: the current image goes through a trained CNN, its feature is joined with the goal (distance and bearing), and an MLP scores the 19 actions; the best one is the action taken, with no world model. DINO-WM prop: images, the absolute pose (x, y, theta) and the action go in; the pose is embedded and joined to every image token, and a causal ViT predicts the next latents of both the image and the pose. NWM: images and the action go in through a frozen SD-VAE, and a diffusion transformer generates the next frame by denoising it over 25 steps. JEPath: only images and the action go in, through a frozen DINOv2, and a causal ViT predicts the next latents and the ego-motion.">
+    <video autoplay muted playsinline controls preload="auto" poster="static/img/methods_poster.jpg" width="1920" height="1080" aria-label="Four approaches side by side, drawn as diagrams. GCIQL and GCBC, two model-free policies: the current image goes through a trained CNN, its feature is joined with the goal (distance and bearing), and an MLP scores the 19 actions; the best one is the action taken, with no world model. DINO-WM prop: images, the absolute pose (x, y, theta) and the action go in; the pose is embedded and joined to every image token, and a causal ViT predicts the next latents of both the image and the pose. NWM: images and the action go in through a frozen SD-VAE, and a diffusion transformer generates the next frame by denoising it over 25 steps. JEPath: only images and the action go in, through a frozen DINOv2, and a causal ViT predicts the next latents and the ego-motion.">
       <source src="static/video/methods.webm" type="video/webm">
       <source src="static/video/methods.mp4" type="video/mp4">
     </video>
-    <button class="vbtn" type="button" data-name="the methods clip" aria-label="Pause the methods clip" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="vbtn" type="button" data-name="the methods clip" aria-label="Pause the methods clip" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg><svg class="i-replay" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 13A6.5 6.5 0 1 0 8.75 7.37" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M5.98 8.97 10.77 9.67 7.77 4.47z"/></svg></button>
   </div>
 </figure>
 
@@ -398,8 +412,11 @@ footer p{margin:0}
 <div class="tldr"><p><span class="tldr-k">TL;DR</span> <span class="brand">JEPath</span> is a JEPA world model that predicts, from visual observations and actions only, both <span class="k">the next visual features</span> and <span class="k">its own <span class="nw">ego-motion</span></span>. Because it predicts its own motion rather than an absolute position, it plans as well on <span class="k">maps it has never seen</span>.</p></div>
 
 <section class="abstract" aria-labelledby="abstract-h">
-  <h2 id="abstract-h">Abstract</h2>
-  <p>JEPA world models combined with test-time trajectory optimization have recently achieved strong results on tasks conditioned on a single goal image. However, most of these results assume fully observable environments, and their adaptation to first-person navigation raises specific challenges. In this study, we introduce PADoom, a benchmark built on ViZDoom where the same environments and trajectories can be observed either from a fully observable top-down view or from a first-person view. We show that perceptual aliasing, where different locations produce nearly identical observations, requires combining visual and spatial information, and that the spatial signal must avoid absolute position encoding to generalize across maps. Based on these findings, we propose JEPath, a new JEPA world model that jointly predicts future visual features and ego-motion from observations and actions. Unlike models that predict absolute position, JEPath predicts motion and integrates it along candidate paths. The planner scores paths by distance to the goal rather than visual similarity, while still relying on vision to handle navigation-relevant scene structure such as obstacles. On PADoom, JEPath outperforms recent world models and goal-conditioned policies for first-person navigation. It also generalizes substantially better to unseen maps, where competing methods experience a pronounced performance drop. With the same recipe, JEPath also outperforms the world-model baselines in DMLab mazes and on long-horizon navigation in photorealistic ProcTHOR environments.</p>
+  <!-- folded by default, the title opens it (Elias's review 2026-12-21); find-in-page still finds and opens it -->
+  <details>
+    <summary><h2 id="abstract-h">Abstract</h2></summary>
+    <p>JEPA world models combined with test-time trajectory optimization have recently achieved strong results on tasks conditioned on a single goal image. However, most of these results assume fully observable environments, and their adaptation to first-person navigation raises specific challenges. In this study, we introduce PADoom, a benchmark built on ViZDoom where the same environments and trajectories can be observed either from a fully observable top-down view or from a first-person view. We show that perceptual aliasing, where different locations produce nearly identical observations, requires combining visual and spatial information, and that the spatial signal must avoid absolute position encoding to generalize across maps. Based on these findings, we propose JEPath, a new JEPA world model that jointly predicts future visual features and ego-motion from observations and actions. Unlike models that predict absolute position, JEPath predicts motion and integrates it along candidate paths. The planner scores paths by distance to the goal rather than visual similarity, while still relying on vision to handle navigation-relevant scene structure such as obstacles. On PADoom, JEPath outperforms recent world models and goal-conditioned policies for first-person navigation. It also generalizes substantially better to unseen maps, where competing methods experience a pronounced performance drop. With the same recipe, JEPath also outperforms the world-model baselines in DMLab mazes and on long-horizon navigation in photorealistic ProcTHOR environments.</p>
+  </details>
 </section>
 
 
@@ -408,11 +425,18 @@ footer p{margin:0}
   <h2 id="method-h">Approach: observe, imagine, plan</h2>
   <div class="aprose">
     <p id="model-train-h"><span class="anum" aria-hidden="true">1</span><b>Training.</b> A frozen DINOv2 encodes each frame. From the latest features and an action, a causal predictor predicts <b>the next frame's features and the step's <span class="nw">ego-motion</span></b>. It never reads a pose: the recorded poses only serve as targets for the motion.</p>
+  </div>
+  <!-- the paper's Figure 3 (the model: what is trained, from what, against which targets) under the Training step (his call
+       2026-12-21); cropped from the arXiv PDF (facts.json model_figure); no caption, like the method figure -->
+  <figure class="mfig mfig-model">
+    <a href="static/img/model.png" target="_blank" rel="noopener"><img src="static/img/model.png" width="1569" height="1253" alt="Model figure (Figure 3 of the paper). The context frames go through the frozen DINOv2 encoder; the trained predictor reads their latents and the action, and predicts the next latent and the step's ego-motion. The next frame, through the same frozen encoder, gives the target latent for the image loss; the two recorded poses give the target ego-motion for the pose loss, the only place where poses enter."><span class="vh"> (opens the full-size figure)</span></a>
+  </figure>
+  <div class="aprose">
     <p id="model-plan-h"><span class="anum" aria-hidden="true">2</span><b>Planning.</b> CEM samples candidate action sequences and the model rolls each one out. <b>Chaining the predicted <span class="nw">ego-motions</span> gives a path</b>, scored by <b>the distance from its end to the goal</b>. CEM refits on the best candidates, executes the best plan, observes and replans.</p>
   </div>
   <figure class="mfig">
     <div class="tscroll" data-label="Method figure (scrolls sideways)">
-      <a href="static/img/method.png" target="_blank" rel="noopener"><img src="static/img/method.png" width="1625" height="430" alt="Method figure in three stages. Observe: past first-person frames. Imagine: a frozen DINOv2 encoder and the JEPath predictor roll out one candidate action sequence, predicting the next visual features and the ego-motion at each step. Plan: the predicted ego-motions chain into one path per candidate, and the candidate whose path ends nearest the goal is executed."><span class="vh"> (opens the full-size figure)</span></a>
+      <a href="static/img/method.png" target="_blank" rel="noopener"><img src="static/img/method.png" width="2412" height="621" alt="Method figure in three stages. Observe: past first-person frames. Imagine: a frozen DINOv2 encoder and the JEPath predictor roll out one candidate action sequence, predicting the next visual features and the ego-motion at each step. Plan: the predicted ego-motions chain into one path per candidate, and the candidate whose path ends nearest the goal is executed."><span class="vh"> (opens the full-size figure)</span></a>
     </div>
   </figure>
 </section>
@@ -473,16 +497,16 @@ footer p{margin:0}
   <figure class="runfig" id="runs">
     <!-- the clip loads when the reader gets near (preload="none", then the script), and plays while on screen -->
     <div class="clip vid">
-      <video data-lazy muted loop playsinline controls preload="none" poster="static/img/goals_k20_k25_poster.jpg" width="1608" height="600" aria-label="Two real JEPath runs side by side, seen from above, from the same start pressed against a wall to two goals behind it. At each replan a bundle of light imagined paths appears; the agent then moves and its true path is drawn in black, going round the wall by the north to the goal in red. Each panel has a small first-person view.">
+      <video data-lazy muted playsinline controls preload="none" poster="static/img/goals_k20_k25_poster.jpg" width="1608" height="600" aria-label="Two real JEPath runs side by side, seen from above, from the same start pressed against a wall to two goals behind it. At each replan a bundle of light imagined paths appears; the agent then moves and its true path is drawn in black, going round the wall by the north to the goal in red; each panel stops once its run is inside the success radius. Each panel has a small first-person view.">
         <source src="static/video/goals_k20_k25.webm" type="video/webm">
         <source src="static/video/goals_k20_k25.mp4" type="video/mp4">
       </video>
-      <button class="vbtn paused" type="button" data-name="the two-run clip" aria-label="Play the two-run clip" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="vbtn paused" type="button" data-name="the two-run clip" aria-label="Play the two-run clip" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg><svg class="i-replay" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 13A6.5 6.5 0 1 0 8.75 7.37" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M5.98 8.97 10.77 9.67 7.77 4.47z"/></svg></button>
     </div>
     <figcaption>
       <p class="ftitle"><b>Real runs: two goals behind the same wall.</b> Same start, pressed against the wall; JEPath goes round it and reaches both.</p>
-      <div class="halves"><span><b>Goal 20 actions away</b>: inside the success radius after 40 actions, ends 8.9&nbsp;units from it.</span><span><b>Goal 25 actions away</b>: inside the success radius after 43 actions, ends 16.9&nbsp;units from it.</span></div>
-      <p class="legend">Light: the paths JEPath imagines at each CEM round that stay in free space (paths through a wall are not drawn); black: the true path; red: the goal and its <span class="nw">25-unit</span> success radius. Inset: the <span class="nw">first-person</span> view.</p>
+      <div class="halves"><span><b>Goal 20 actions away</b>: inside the success radius after 40 actions.</span><span><b>Goal 25 actions away</b>: inside the success radius after 43 actions.</span></div>
+      <p class="legend">Light: the paths JEPath imagines at each CEM round that stay in free space (paths through a wall are not drawn); black: the true path; red: the goal and its <span class="nw">25-unit</span> success radius. Inset: the <span class="nw">first-person</span> view. Each panel stops once its run is inside the success radius.</p>
     </figcaption>
   </figure>
   <figure class="tfig" id="planning">
@@ -538,15 +562,15 @@ footer p{margin:0}
     <h3 id="procthor-h"><span class="nw">Long-horizon</span> navigation in ProcTHOR houses</h3>
   <figure class="runfig wpair" id="w-procthor-pair">
     <div class="clip vid">
-      <video data-lazy muted loop playsinline controls preload="none" poster="static/img/worlds_procthor_pair_poster.jpg" width="1608" height="600" aria-label="Two real JEPath runs side by side, seen from above, each in its own ProcTHOR house, from a start to a goal in another part of the house. At each replan a bundle of light imagined paths appears; the agent then moves and its true path is drawn in black, to the goal in red. Each panel has a small first-person view.">
+      <video data-lazy muted playsinline controls preload="none" poster="static/img/worlds_procthor_pair_poster.jpg" width="1608" height="600" aria-label="Two real JEPath runs side by side, seen from above, each in its own ProcTHOR house, from a start to a goal in another part of the house. At each replan a bundle of light imagined paths appears; the agent then moves and its true path is drawn in black, to the goal in red; each panel stops once its run is inside the success radius. Each panel has a small first-person view.">
         <source src="static/video/worlds_procthor_pair.webm" type="video/webm">
         <source src="static/video/worlds_procthor_pair.mp4" type="video/mp4">
       </video>
-      <button class="vbtn paused" type="button" data-name="the ProcTHOR clip" aria-label="Play the ProcTHOR clip" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="vbtn paused" type="button" data-name="the ProcTHOR clip" aria-label="Play the ProcTHOR clip" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg><svg class="i-replay" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 13A6.5 6.5 0 1 0 8.75 7.37" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M5.98 8.97 10.77 9.67 7.77 4.47z"/></svg></button>
     </div>
     <figcaption>
       <div class="halves"><span>Navigate to a target 8.2&nbsp;m from the current position</span><span>Navigate to a target 10.5&nbsp;m from the current position</span></div>
-      <p class="legend">Light: the paths JEPath imagines on the free floor (the others, 37% of them, are not drawn); black: the true path; red: the target.</p>
+      <p class="legend">Light: the paths JEPath imagines on the free floor (the others, 37% of them, are not drawn); black: the true path; red: the target. Each panel stops once its run is inside the success radius.</p>
     </figcaption>
   </figure>
     <figure class="tfig" id="procthor">
@@ -618,7 +642,9 @@ python scripts/benchmark_files.py unpack</pre>
 
   /* videos: the HTML gives them the browser's own controls (so without this script they can still be paused and
      played); the script swaps those for the small pause / play button. They play only while on screen and keep a
-     reader's pause; with reduced motion nothing plays by itself (poster + native controls) */
+     reader's pause. A clip without loop (the methods clip, the two real-run clips) plays once, keeps its last frame
+     and the button becomes a replay (Elias's review 2026-12-21); with reduced motion nothing plays by itself
+     (poster + native controls) */
   document.querySelectorAll('.vid').forEach((box) => {
     const v = box.querySelector('video');
     const btn = box.querySelector('.vbtn');
@@ -635,18 +661,22 @@ python scripts/benchmark_files.py unpack</pre>
     v.controls = false;
     btn.hidden = false;
     const sync = () => {
-      btn.classList.toggle('paused', v.paused);
-      btn.setAttribute('aria-label', (v.paused ? 'Play ' : 'Pause ') + btn.dataset.name);
+      const end = v.ended;
+      btn.classList.toggle('paused', v.paused && !end);
+      btn.classList.toggle('ended', end);
+      btn.setAttribute('aria-label', (end ? 'Replay ' : v.paused ? 'Play ' : 'Pause ') + btn.dataset.name);
     };
     btn.addEventListener('click', () => {
-      if (v.paused) { userPaused = false; play(v); } else { userPaused = true; v.pause(); }
+      if (v.ended) { userPaused = false; v.currentTime = 0; play(v); }
+      else if (v.paused) { userPaused = false; play(v); } else { userPaused = true; v.pause(); }
     });
     v.addEventListener('play', sync);
     v.addEventListener('pause', sync);
+    v.addEventListener('ended', sync);
     sync();
     if (hasIO) {
       new IntersectionObserver((entries) => entries.forEach((e) => {
-        if (e.isIntersecting) { if (!userPaused && v.paused) play(v); }
+        if (e.isIntersecting) { if (!userPaused && v.paused && !v.ended) play(v); }   /* once ended, only the button replays */
         else if (!v.paused) v.pause();
       }), {threshold: 0.25}).observe(v);
     } else if (!v.autoplay) play(v);
